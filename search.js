@@ -206,6 +206,13 @@
     if (event.key === 'Escape') closeQuickSearch();
   });
 
+  const searchPageHeader = document.querySelector('.search-page header');
+  if (searchPageHeader) {
+    const updateSearchHeader = () => searchPageHeader.classList.toggle('scrolled', window.scrollY > 24);
+    updateSearchHeader();
+    window.addEventListener('scroll', updateSearchHeader, { passive: true });
+  }
+
   const form = document.querySelector('[data-search-form]');
   if (!form) return;
 
@@ -217,8 +224,13 @@
   const searchParams = new URLSearchParams(window.location.search);
   const sourcePage = searchParams.get('from') || '';
   const mobileMenu = document.getElementById('mobileMenu');
-  document.querySelector('.menu-btn')?.addEventListener('click', () => mobileMenu?.classList.add('open'));
-  document.querySelector('.mobile-close')?.addEventListener('click', () => mobileMenu?.classList.remove('open'));
+  const mobileButton = document.querySelector('.menu-btn');
+  const setMobileMenu = (open) => {
+    mobileMenu?.classList.toggle('open', open);
+    mobileButton?.setAttribute('aria-expanded', String(open));
+  };
+  mobileButton?.addEventListener('click', () => setMobileMenu(true));
+  document.querySelector('.mobile-close')?.addEventListener('click', () => setMobileMenu(false));
 
   let index = [];
   let activeFilter = 'Todos';
