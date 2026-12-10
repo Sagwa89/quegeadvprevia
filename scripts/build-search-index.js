@@ -59,13 +59,19 @@ const index = files.map((name) => {
   const descriptionMatch = html.match(/<meta\s+name=["']description["']\s+content=["']([^"']*)["']/i)
     || html.match(/<meta\s+content=["']([^"']*)["']\s+name=["']description["']/i);
   const keywordsMatch = html.match(/<meta\s+name=["']keywords["']\s+content=["']([^"']*)["']/i);
+  const imageMatch = html.match(/<meta\s+property=["']og:image["']\s+content=["']([^"']*)["']/i)
+    || html.match(/<meta\s+content=["']([^"']*)["']\s+property=["']og:image["']/i);
   const content = plainText(html);
+  const image = imageMatch
+    ? decodeEntities(imageMatch[1]).replace(/^https:\/\/www\.quege\.adv\.br\//i, '')
+    : '';
   return {
     title: title || name,
     url: name,
     type: typeByFile[name] || 'Institucional',
     description: descriptionMatch ? decodeEntities(descriptionMatch[1]) : content.slice(0, 220),
     keywords: keywordsMatch ? decodeEntities(keywordsMatch[1]) : '',
+    image,
     content: content.slice(0, 24000)
   };
 });

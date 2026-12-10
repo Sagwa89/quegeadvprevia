@@ -14,8 +14,183 @@
     return `busca.html?from=${encodeURIComponent(pageFile())}`;
   };
 
+  let quickBackdrop;
+  let quickInput;
+  let quickResults;
+  let quickSuggestions;
+  let quickAll;
+  let quickIndexPromise;
+
+  const quickTopics = ['Direito Tributário', 'Direito Societário', 'Direito Bancário', 'Lucro Presumido', 'Recuperação de Créditos', 'Reforma Tributária'];
+
+  function quickData() {
+    if (quickIndexPromise) return quickIndexPromise;
+    quickIndexPromise = Promise.allSettled([
+      fetch('search-index.json', { cache: 'no-cache' }).then((response) => response.ok ? response.json() : []),
+      fetch('/api/substack').then((response) => response.ok ? response.json() : { posts: [] })
+    ]).then(([localResult, substackResult]) => {
+      const localItems = localResult.status === 'fulfilled' ? localResult.value : [];
+      const posts = substackResult.status === 'fulfilled' ? (substackResult.value.posts || []) : [];
+      const remoteItems = posts.map((post) => ({
+        title: post.title || 'Artigo',
+        url: `/artigo/${encodeURIComponent(post.slug)}`,
+        type: 'Artigo',
+        description: post.excerpt || '',
+        content: stripHtml(post.content || ''),
+        image: post.image || '',
+        keywords: [post.category || '', 'Substack', 'Quege Advocacia'].join(' ')
+      }));
+      return localItems.concat(remoteItems);
+    });
+    return quickIndexPromise;
+  }
+
+  function quickItemPage(item) {
+    try {
+      return new URL(item.url, window.location.href).pathname.split('/').filter(Boolean).pop() || 'index.html';
+    } catch (error) {
+      return item.url;
+    }
+  }
+
+  function quickRelated(query) {
+    const value = normalize(query);
+    const related = [];
+    if (value.includes('lucro') || value.includes('tribut')) related.push('Planejamento Tributário', 'Reforma Tributária', 'Equiparação Hospitalar');
+    if (value.includes('societ') || value.includes('empresa')) related.push('Proteção Patrimonial', 'Recuperação Judicial', 'Processos Societários');
+    if (value.includes('banc') || value.includes('credito')) related.push('Direito Bancário', 'Recuperação de Créditos', 'Cooperativas de Crédito');
+    return [...new Set(related.concat(quickTopics))].filter((item) => normalize(item) !== value).slice(0, 6);
+  }
+
+  function renderQuickSuggestions(query) {
+    const label = document.createElement('p');
+    label.className = 'quick-search-label';
+    label.textContent = query ? 'Sugestões relacionadas' : 'Sugestões de pesquisa';
+    const chips = document.createElement('div');
+    chips.className = 'quick-search-suggestions';
+    quickRelated(query).forEach((topic) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'quick-search-suggestion';
+      button.textContent = topic;
+      button.addEventListener('click', () => {
+        quickInput.value = topic;
+        renderQuickSearch();
+        quickInput.focus();
+      });
+      chips.appendChild(button);
+    });
+    quickSuggestions.replaceChildren(label, chips);
+  }
+
+  function quickResult(item, current) {
+    const link = document.createElement('a');
+    link.className = `quick-result${current ? ' current' : ''}${item.image ? '' : ' no-image'}`;
+    link.href = item.url;
+    if (item.image) {
+      const image = document.createElement('img');
+      image.src = item.image;
+      image.alt = '';
+      image.loading = 'lazy';
+      link.appendChild(image);
+    }
+    const body = document.createElement('div');
+    const type = document.createElement('span');
+    type.className = 'quick-result-type';
+    type.textContent = current ? `${item.type} · Nesta página` : item.type;
+    const title = document.createElement('strong');
+    title.textContent = item.title;
+    const description = document.createElement('p');
+    description.textContent = item.description || String(item.content || '').slice(0, 130);
+    body.append(type, title, description);
+    link.appendChild(body);
+    return link;
+  }
+
+  function quickGroup(title, matches, current) {
+    const group = document.createElement('section');
+    group.className = `quick-result-group${current ? ' current' : ''}`;
+    const heading = document.createElement('div');
+    heading.className = 'quick-result-group-title';
+    heading.textContent = title;
+    group.appendChild(heading);
+    matches.forEach(({ item }) => group.appendChild(quickResult(item, current)));
+    return group;
+  }
+
+  async function renderQuickSearch() {
+    const query = quickInput.value.trim();
+    renderQuickSuggestions(query);
+    const params = new URLSearchParams({ from: pageFile() });
+    if (query) params.set('q', query);
+    quickAll.href = `busca.html?${params.toString()}`;
+    if (normalize(query).length < 2) {
+      const empty = document.createElement('div');
+      empty.className = 'quick-search-empty';
+      empty.textContent = 'Digite ao menos duas letras para pesquisar sem sair desta página.';
+      quickResults.replaceChildren(empty);
+      return;
+    }
+    const items = await quickData();
+    const phrase = normalize(query);
+    const terms = phrase.split(' ').filter((term) => term.length > 1);
+    const matches = items
+      .map((item) => ({ item, points: score(item, terms, phrase) }))
+      .filter(({ points }) => points > 0)
+      .sort((a, b) => b.points - a.points);
+    const currentMatches = matches.filter(({ item }) => quickItemPage(item) === pageFile()).slice(0, 1);
+    const otherMatches = matches.filter(({ item }) => quickItemPage(item) !== pageFile()).slice(0, 5);
+    const fragment = document.createDocumentFragment();
+    if (currentMatches.length) fragment.appendChild(quickGroup('Nesta página', currentMatches, true));
+    if (otherMatches.length) fragment.appendChild(quickGroup('Outros resultados', otherMatches, false));
+    if (!currentMatches.length && !otherMatches.length) {
+      const empty = document.createElement('div');
+      empty.className = 'quick-search-empty';
+      empty.textContent = 'Nenhum resultado imediato. Experimente uma das sugestões ou abra a busca completa.';
+      fragment.appendChild(empty);
+    }
+    quickResults.replaceChildren(fragment);
+  }
+
+  function closeQuickSearch() {
+    if (!quickBackdrop) return;
+    quickBackdrop.classList.remove('open');
+    document.body.classList.remove('quick-search-open');
+  }
+
+  function buildQuickSearch() {
+    if (quickBackdrop) return;
+    quickBackdrop = document.createElement('div');
+    quickBackdrop.className = 'quick-search-backdrop';
+    quickBackdrop.innerHTML = '<aside class="quick-search-panel" role="dialog" aria-modal="true" aria-label="Busca rápida"><div class="quick-search-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.4-3.4"></path></svg><label for="quick-site-search" style="position:absolute;left:-10000px">Pesquisar no site</label><input class="quick-search-input" id="quick-site-search" type="search" placeholder="Pesquisar nesta página e no site…" autocomplete="off"><button class="quick-search-close" type="button" aria-label="Fechar busca">×</button></div><div class="quick-search-content"><div data-quick-suggestions></div><div class="quick-search-results" aria-live="polite" data-quick-results></div><a class="quick-search-all" href="busca.html">Ver todos os resultados</a></div></aside>';
+    document.body.appendChild(quickBackdrop);
+    quickInput = quickBackdrop.querySelector('.quick-search-input');
+    quickResults = quickBackdrop.querySelector('[data-quick-results]');
+    quickSuggestions = quickBackdrop.querySelector('[data-quick-suggestions]');
+    quickAll = quickBackdrop.querySelector('.quick-search-all');
+    quickInput.addEventListener('input', renderQuickSearch);
+    quickBackdrop.querySelector('.quick-search-close').addEventListener('click', closeQuickSearch);
+    quickBackdrop.addEventListener('click', (event) => {
+      if (event.target === quickBackdrop) closeQuickSearch();
+    });
+    renderQuickSearch();
+  }
+
+  function openQuickSearch() {
+    buildQuickSearch();
+    quickBackdrop.classList.add('open');
+    document.body.classList.add('quick-search-open');
+    window.setTimeout(() => quickInput.focus(), 30);
+  }
+
   document.querySelectorAll('.site-search-trigger').forEach((trigger) => {
     if (!document.body.classList.contains('search-page')) trigger.href = contextualSearchUrl();
+    trigger.addEventListener('click', (event) => {
+      event.preventDefault();
+      const pageInput = document.querySelector('[data-search-input]');
+      if (pageInput) pageInput.focus();
+      else openQuickSearch();
+    });
   });
 
   function openSearch(event) {
@@ -23,10 +198,13 @@
     event.preventDefault();
     const input = document.querySelector('[data-search-input]');
     if (input) input.focus();
-    else window.location.href = contextualSearchUrl();
+    else openQuickSearch();
   }
 
   document.addEventListener('keydown', openSearch);
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closeQuickSearch();
+  });
 
   const form = document.querySelector('[data-search-form]');
   if (!form) return;
@@ -57,6 +235,7 @@
       type: 'Artigo',
       description: post.excerpt || '',
       content: stripHtml(post.content || ''),
+      image: post.image || '',
       keywords: [post.category || '', 'Substack', 'Quege Advocacia'].join(' ')
     };
   }
@@ -160,8 +339,18 @@
 
   function resultCard(item, query, currentPage) {
     const card = document.createElement('a');
-    card.className = 'search-result';
+    card.className = `search-result${item.image ? '' : ' no-image'}`;
     card.href = item.url;
+    if (item.image) {
+      const image = document.createElement('img');
+      image.className = 'result-image';
+      image.src = item.image;
+      image.alt = '';
+      image.loading = 'lazy';
+      card.appendChild(image);
+    }
+    const body = document.createElement('div');
+    body.className = 'result-body';
     const type = document.createElement('span');
     type.className = 'result-type';
     type.textContent = item.type;
@@ -178,7 +367,8 @@
     const url = document.createElement('span');
     url.className = 'result-url';
     url.textContent = item.url;
-    card.append(type, title, description, url);
+    body.append(type, title, description, url);
+    card.appendChild(body);
     return card;
   }
 
