@@ -9,6 +9,7 @@ const typeByFile = {
   'contato.html': 'Institucional',
   'cursos.html': 'Curso e utilitário',
   'equiparacao-hospitalar.html': 'Artigo',
+  'felipe-quege.html': 'Perfil profissional',
   'imprensa.html': 'Institucional',
   'index.html': 'Institucional',
   'inss-acima-do-teto.html': 'Artigo',

@@ -1,6 +1,6 @@
 const SITE_URL = String(process.env.SITE_URL || "https://www.quege.adv.br").replace(/\/$/, "");
 const STATIC_PATHS = [
-  "/", "/quem-somos.html", "/areas-de-atuacao.html", "/blog.html", "/postagem-blog.html",
+  "/", "/quem-somos.html", "/felipe-quege.html", "/areas-de-atuacao.html", "/blog.html", "/postagem-blog.html",
   "/imprensa.html", "/cursos.html", "/contato.html", "/politica-de-privacidade.html",
   "/utilitarios.html", "/lei-do-bem.html", "/equiparacao-hospitalar.html",
   "/lucro-presumido-lc-239.html", "/inss-acima-do-teto.html"
