@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4131SJPKBS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-4131SJPKBS');
+</script>
+<link rel="icon" type="image/x-icon" href="imagens/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f3f0;
+  --bg-alt:#e9e7e2;
+  --gold:#1F3741;
+  --gold-soft:#163037;
+  --white:#1a1a1a;
+  --muted:#5c5c58;
+  --line:#dedbd4;
+  --shadow-soft:0 20px 50px -20px rgba(0,0,0,.15);
+  --gold-light:#7fb0bc;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{position:relative;}
+html{scroll-behavior:smooth;overflow-x:hidden;}
+body{
+  background:var(--bg);
+  color:var(--white);
+  font-family:'Inter','Helvetica Neue',Arial,sans-serif;
+  font-weight:300;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+::selection{background:var(--gold);color:#f5f4f2;}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;}
+img{max-width:100%;display:block;}
+.container{max-width:1380px;margin:0 auto;padding:0 40px;}
+.eyebrow{
+  font-family:'Montserrat','Helvetica Neue',Arial,sans-serif;
+  font-weight:600;
+  font-size:13px;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+  color:var(--gold);
+}
+h1,h2,h3{font-family:'Montserrat','Helvetica Neue',Arial,sans-serif;font-weight:500;}
+a{color:inherit;text-decoration:none; transition: color 0.3s ease;}
+a:hover {color:var(--gold);}
+.gold-underline{color:var(--gold);text-decoration:underline;text-underline-offset:4px;}
+ul{list-style:none;}
+body{position:relative;}
+body::before{
+  content:"";
+  position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(circle at 15% 0%, rgba(31,55,65,.05), transparent 40%),
+             radial-gradient(circle at 100% 30%, rgba(31,55,65,.035), transparent 35%);
+}
+header,section,footer{position:relative;z-index:1;}
+
+/* HEADER */
+.side-maze-strip{position:fixed;left:0;top:0;bottom:0;width:44px;z-index:55;background-image:url('imagens/labirintovertical.webp');background-repeat:repeat-y;background-size:100% auto;background-position:top;pointer-events:none;}
+@media(max-width:1199px){.side-maze-strip{display:none;}}
+@media(min-width:1200px){.container{padding-left:48px;}}
+
+/* HEADER */
+header{
+  position:sticky;top:0;z-index:50;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 20px 16px 64px;
+  background:#fff;
+  color:#1a1a1a;
+  border-bottom:4px solid #cc9a3f;
+  box-shadow:0 4px 18px -10px rgba(0,0,0,.18);
+  transition:box-shadow .3s ease;
+}
+header.scrolled{
+  background:#fff;
+  border-bottom:4px solid #cc9a3f;
+  box-shadow:0 6px 24px -12px rgba(0,0,0,.18);
+  color:#1a1a1a;
+}
+header.scrolled .menu-btn{color:#1a1a1a;}
+@media(max-width:760px){header{padding-left:34px;}}
+.logo{display:flex;align-items:center;gap:10px;}
+.logo-mark{width:min(100px,22vw);height:auto;display:flex;align-items:center;justify-content:center;transition: transform .5s ease;overflow:visible;position:relative;z-index:2;}
+.logo-mark img{width:100%;height:100%;object-fit:contain;}
+.logo:hover .logo-mark{transform:scale(1.06);}
+.header-right { display:flex; align-items:center; gap:26px; }
+nav{display:flex;gap:20px;align-items:center;flex-wrap:wrap;}
+nav a{font-family:'Montserrat','Helvetica Neue',Arial,sans-serif;font-weight:300;font-size:13.5px;letter-spacing:.03em;opacity:.9;position:relative;padding-bottom:4px;white-space:nowrap;color:#1a1a1a;}
+nav a:hover{color:#1a1a1a;opacity:1;}
+header.scrolled nav a:hover{color:#1a1a1a;}
+nav a.active{color:#cc9a3f;opacity:1;}
+header.scrolled nav a.active{color:#cc9a3f;}
+nav a::after{content:'';position:absolute;left:0;bottom:0;width:100%;height:1.5px;background:#cc9a3f;transform:scaleX(0);transform-origin:left;transition:transform .35s ease;}
+nav a:hover::after{transform:scaleX(1);}
+.social{display:flex;gap:12px;align-items:center;}
+.social a{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition: transform 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease;color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.25);}
+.social a.ig{background:radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);}
+.social a.wa{background:#25D366;}
+.social a:hover{transform:translateY(-3px) scale(1.06);filter:brightness(1.08);box-shadow:0 8px 18px rgba(0,0,0,.35);}
+.social a svg{width:18px;height:18px;}
+.menu-btn{display:none;background:none;border:none;color:#f5f4f2;font-size:26px;cursor:pointer;}
+.mobile-nav{display:none;position:fixed;inset:0;background:rgba(10,11,12,.98);z-index:60;flex-direction:column;align-items:center;justify-content:center;gap:26px;}
+.mobile-nav.open{display:flex;}
+.mobile-nav a{font-family:'Montserrat';font-size:20px;}
+.mobile-close{position:absolute;top:24px;right:28px;background:none;border:none;color:#fff;font-size:28px;cursor:pointer;}
+@media(max-width:960px){
+  nav.desktop-nav{display:none;}
+  .social{display:none;}
+  .header-right{display:flex;}
+  .menu-btn{display:block;}
+  .container{padding:0 24px;}
+  header{padding: 16px 24px;}
+}
+
+/* PAGE HERO (páginas internas) */
+.page-hero{
+  position:relative;min-height:56vh;display:flex;align-items:center;justify-content:center;text-align:center;
+  padding:140px 24px 80px;
+  background:linear-gradient(rgba(10,11,12,.7),rgba(10,11,12,.92)) center/cover;
+  overflow:hidden;
+}
+.page-hero::after{content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:64px;height:3px;background:var(--gold);}
+.page-hero .eyebrow{display:block;margin-bottom:18px;}
+.page-hero h1{font-size:clamp(30px,4vw,48px);line-height:1.2;font-weight:400;max-width:820px;margin:0 auto 18px;}
+.page-hero p{color:#d8d6d2;font-size:17px;max-width:640px;margin:0 auto;font-weight:300;}
+.breadcrumb{font-size:13px;color:var(--muted);margin-top:22px;}
+.breadcrumb a:hover{color:var(--gold);}
+
+/* HERO (home) */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;background:linear-gradient(rgba(10,11,12,.65),rgba(10,11,12,.85)), url('imagens/palestra.webp') center/cover;}
+.hero::before{content:"";position:absolute;top:0;left:0;right:0;height:220px;background:linear-gradient(rgba(0,0,0,.75),rgba(0,0,0,0));pointer-events:none;z-index:1;}
+.hero-content{max-width:900px;padding:0 24px;animation: fadeInUp 1.1s cubic-bezier(.22,1,.36,1);}
+.hero h1{font-size:clamp(30px,3.8vw,46px);line-height:1.2;margin-bottom:20px;font-weight:300;letter-spacing:-0.01em;text-shadow:0 2px 24px rgba(0,0,0,.35);}
+.hero p{font-size:17px;color:#d8d6d2;max-width:680px;margin:0 auto 34px;}
+.hero-ctas{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+
+.btn-primary{display:inline-flex;align-items:center;gap:9px;background:var(--gold);color:#f5f4f2 !important;padding:15px 30px;font-family:'Montserrat';font-weight:700;font-size:13.5px;letter-spacing:.06em;text-transform:uppercase;border-radius:4px;transition:all .3s ease;border:1px solid var(--gold);}
+.btn-primary .arrow{transition:transform .3s ease;}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(31,55,65,.25);color:#f5f4f2 !important;}
+.btn-primary:hover .arrow{transform:translateX(4px);}
+.btn-outline{display:inline-flex;align-items:center;gap:9px;background:transparent;color:var(--white) !important;padding:15px 30px;font-family:'Montserrat';font-weight:600;font-size:13.5px;letter-spacing:.06em;text-transform:uppercase;border-radius:4px;border:1px solid rgba(255,255,255,.5);transition:all .3s ease;}
+.btn-outline .arrow{transition:transform .3s ease;}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold) !important;transform:translateY(-2px);}
+.btn-outline:hover .arrow{transform:translateX(4px);}
+
+.reveal-up{opacity:0;transform:translateY(22px);transition:opacity .8s ease, transform .8s cubic-bezier(.22,1,.36,1);}
+.reveal-up.is-visible{opacity:1;transform:translateY(0);}
+.wa-float{position:fixed;right:32px;bottom:32px;z-index:40;width:60px;height:60px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 28px rgba(0,0,0,.5);transition: transform 0.3s ease, box-shadow .3s ease;color: white;animation: waPulse 2.2s infinite;}
+.wa-float:hover { transform: scale(1.1); color: white; animation-play-state: paused;}
+@keyframes waPulse{0%{box-shadow:0 6px 18px rgba(0,0,0,.5), 0 0 0 0 rgba(37,211,102,.55);}70%{box-shadow:0 6px 18px rgba(0,0,0,.5), 0 0 0 16px rgba(37,211,102,0);}100%{box-shadow:0 6px 18px rgba(0,0,0,.5), 0 0 0 0 rgba(37,211,102,0);}}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+
+/* SECTION GENERIC */
+.section{padding:110px 0;}
+.section-alt{background:var(--bg-alt);}
+.section-light{background:#e8e7e4;color:#1c1d1f;}
+.section-light .muted-text{color:#5c5c58;}
+.section-head{max-width:680px;margin-bottom:56px;position:relative;}
+.section-head h2{font-size:clamp(28px,3.5vw,40px);line-height:1.25;margin-top:14px;}
+.section-head p{color:var(--muted);font-size:16px;margin-top:18px;line-height:1.8;}
+.section-light .section-head p{color:#5c5c58;}
+.underline-sm{width:48px;height:3px;background:var(--gold);margin-bottom:24px;}
+.section-tag{display:flex;align-items:center;gap:14px;margin-bottom:18px;}
+.section-tag .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);flex-shrink:0;}
+.section-tag .line{height:1px;width:36px;background:var(--gold);opacity:.5;}
+.section-num{position:absolute;top:-38px;right:0;font-family:'Montserrat';font-weight:700;font-size:100px;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(31,55,65,.14);pointer-events:none;user-select:none;letter-spacing:-.02em;}
+.section-light .section-num{-webkit-text-stroke:1px rgba(28,29,31,.1);}
+@media(max-width:760px){.section-num{display:none;}}
+
+/* CHECKLIST (Home) */
+.checklist-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;}
+@media(max-width:760px){.checklist-grid{grid-template-columns:1fr;}}
+.check-card{display:flex;gap:18px;align-items:flex-start;background:rgba(255,255,255,.02);border:1px solid var(--line);border-radius:10px;padding:26px 28px;transition:transform .35s ease, border-color .35s ease, box-shadow .35s ease;position:relative;overflow:hidden;}
+.check-card:hover{transform:translateY(-4px);border-color:rgba(31,55,65,.4);box-shadow:var(--shadow-soft);}
+.check-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:3px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .4s ease;z-index:2;}
+.check-card:hover::before{transform:scaleX(1);}
+.check-card .check-bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.1;transition:opacity .35s ease;z-index:0;}
+.check-card:hover .check-bg{opacity:.16;}
+.check-card::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg, rgba(255,255,255,.94) 30%, rgba(255,255,255,.8));z-index:0;}
+.check-card > *{position:relative;z-index:1;}
+.check-ic{width:34px;height:34px;min-width:34px;border-radius:50%;background:rgba(31,55,65,.12);color:var(--gold);display:flex;align-items:center;justify-content:center;}
+.check-card h4{font-size:16.5px;font-weight:600;margin-bottom:8px;color:#fff;}
+.check-card p{font-size:14.5px;color:#cfcdc9;line-height:1.65;}
+
+/* SOLUÇÕES (cards) */
+.solucoes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+@media(max-width:960px){.solucoes-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:640px){.solucoes-grid{grid-template-columns:1fr;}}
+.solucao-card{background:rgba(255,255,255,.02);border:1px solid var(--line);border-radius:10px;overflow:hidden;transition:transform .35s ease, border-color .35s ease, box-shadow .35s ease;position:relative;}
+.solucao-card:hover{transform:translateY(-6px);border-color:rgba(31,55,65,.4);box-shadow:var(--shadow-soft);}
+.solucao-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:3px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .4s ease;z-index:3;}
+.solucao-card:hover::before{transform:scaleX(1);}
+.solucao-card .solucao-img{height:150px;background-size:cover;background-position:center;position:relative;}
+.solucao-card .solucao-img::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg, rgba(15,17,19,0) 40%, rgba(15,17,19,.95));}
+.solucao-card .solucao-body{padding:26px 30px 32px;position:relative;}
+.solucao-card .icon-wrapper{width:52px;height:52px;border-radius:10px;background:rgba(31,55,65,.1);color:var(--gold);display:flex;align-items:center;justify-content:center;margin-top:-48px;margin-bottom:18px;position:relative;z-index:1;border:1px solid var(--line);transition:background .35s ease, transform .35s ease;}
+.solucao-card:hover .icon-wrapper{background:var(--gold);color:#f5f4f2;transform:scale(1.06);}
+.solucao-card h3{font-size:19px;margin-bottom:12px;color:#fff;}
+.solucao-card p{font-size:14.5px;color:#cfcdc9;line-height:1.7;}
+
+/* COMO TRABALHAMOS */
+.trabalho-wrap{display:flex;flex-direction:column;gap:50px;}
+.team-mini-grid{display:flex;gap:24px;flex-wrap:wrap;justify-content:center;}
+.team-mini{width:100%;max-width:420px;transition:transform .4s cubic-bezier(.22,1,.36,1);}
+.team-mini:hover{transform:translateY(-8px);}
+.team-mini .photo{width:100%;height:520px;object-fit:cover;object-position:top;filter:grayscale(25%) contrast(1.02);border-radius:6px;box-shadow:var(--shadow-soft);transition:filter .4s ease;}
+.team-mini:hover .photo{filter:grayscale(0%) contrast(1.02);}
+.team-mini h4{font-size:14.5px;font-weight:600;margin-top:14px;}
+.team-mini span{font-size:12.5px;color:var(--gold-soft);}
+.trabalho-steps{display:flex;flex-direction:column;gap:22px;margin:28px 0 32px;}
+.trabalho-step{display:flex;gap:16px;align-items:flex-start;}
+.trabalho-step .num{font-family:'Montserrat';font-weight:700;color:var(--gold);font-size:15px;min-width:28px;}
+.trabalho-step p{font-size:15px;color:#cfcdc9;line-height:1.7;}
+
+/* EQUIPE (Quem Somos) */
+.team-grid{display:flex;flex-wrap:wrap;gap:40px;}
+.team-card{width:100%;max-width:420px;transition: transform 0.4s cubic-bezier(.22,1,.36,1);background:rgba(255,255,255,.02);border:1px solid var(--line);border-radius:10px;overflow:hidden;}
+.team-card:hover{transform:translateY(-10px);border-color:rgba(31,55,65,.35);box-shadow:var(--shadow-soft);}
+.team-card .photo{width:100%;height:520px;object-fit:cover;object-position:top;filter:grayscale(25%) contrast(1.02);transition:filter .4s ease;}
+.team-card:hover .photo{filter:grayscale(0%) contrast(1.02);}
+.team-card .info{padding:22px 24px 26px;}
+.team-card h4{font-size:17px;font-weight:600;}
+.team-card span.role{font-size:14px;color:var(--gold-soft);display:block;margin-top:2px;}
+.team-card span.oab{display:block;font-size:12px;color:var(--muted);margin-top:2px;margin-bottom:14px;}
+.team-card p.bio{font-size:13.5px;color:#cfcdc9;line-height:1.7;}
+
+/* ÁREAS DE ATUAÇÃO (cards com imagem+icone) */
+.areas-cards-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;}
+@media(max-width:960px){.areas-cards-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:640px){.areas-cards-grid{grid-template-columns:1fr;}}
+.area-card{position:relative;border-radius:12px;overflow:hidden;min-height:340px;display:flex;align-items:flex-end;background-size:cover;background-position:center;box-shadow:var(--shadow-soft);transition:transform .4s ease;}
+.area-card:hover{transform:translateY(-6px);}
+.area-card::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg, rgba(10,11,12,.15) 0%, rgba(10,11,12,.92) 85%);}
+.area-card-inner{position:relative;padding:28px 26px;z-index:1;}
+.area-card .icon-wrapper{width:46px;height:46px;border-radius:10px;background:var(--gold);color:#f5f4f2;display:flex;align-items:center;justify-content:center;margin-bottom:16px;}
+.area-card h3{font-size:19px;margin-bottom:10px;color:#fff;}
+.area-card p{font-size:14px;color:#d8d6d2;line-height:1.65;}
+
+/* FAQ (reuso) */
+.faq-list{border-top:1px solid var(--line);}
+.faq-item{border-bottom:1px solid var(--line);transition:background .3s ease;}
+.faq-item.open{background:rgba(255,255,255,.02);}
+.faq-q{display:flex;align-items:center;justify-content:space-between;padding:24px 4px;cursor:pointer;font-family:'Montserrat';font-size:17px;font-weight:400;background:none;border:none;color:var(--white);width:100%;text-align:left;transition: color 0.3s ease;}
+.faq-item.open .faq-q{color:var(--gold);}
+.faq-q .icon{font-size:22px;color:var(--gold);flex-shrink:0;margin-left:16px;transition:transform .3s cubic-bezier(.22,1,.36,1);}
+.faq-item.open .faq-q .icon{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease, padding .35s ease;color:#cfcdc9;font-size:15px;line-height:1.8;font-weight:300;padding:0 4px;}
+.faq-item.open .faq-a{max-height:300px;padding:0 4px 24px;}
+
+/* BLOG */
+.blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;}
+@media(max-width:960px){.blog-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:640px){.blog-grid{grid-template-columns:1fr;}}
+.blog-card{background:rgba(255,255,255,.02);border:1px solid var(--line);border-radius:10px;overflow:hidden;transition:transform .35s ease, border-color .35s ease, box-shadow .35s ease;position:relative;}
+.blog-card:hover{transform:translateY(-6px);border-color:rgba(31,55,65,.35);box-shadow:var(--shadow-soft);}
+.blog-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:3px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .4s ease;z-index:3;}
+.blog-card:hover::before{transform:scaleX(1);}
+.blog-card .thumb{height:190px;background-size:cover;background-position:center;}
+.blog-card .body{padding:24px 26px 28px;}
+.blog-card .tag{font-family:'Montserrat';font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);}
+.blog-card h3{font-size:17px;margin:12px 0 10px;line-height:1.4;}
+.blog-card p{font-size:14px;color:#cfcdc9;line-height:1.65;margin-bottom:16px;}
+.blog-card .meta{font-size:12.5px;color:var(--muted);}
+.blog-card .readmore{display:inline-block;margin-top:14px;font-family:'Montserrat';font-size:12.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--gold);}
+.blog-featured{display:grid;grid-template-columns:1.1fr 1fr;gap:50px;align-items:center;background:rgba(255,255,255,.02);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:60px;}
+@media(max-width:860px){.blog-featured{grid-template-columns:1fr;}}
+.blog-featured .thumb{height:100%;min-height:300px;background-size:cover;background-position:center;}
+.blog-featured .body{padding:40px 44px 40px 0;}
+@media(max-width:860px){.blog-featured .body{padding:8px 30px 36px;}}
+
+/* CONTATO (form) */
+.visit-wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:100px;align-items:start;}
+@media(max-width:1024px){.visit-wrap{grid-template-columns:1fr;gap:60px;}}
+.visit-info h2{font-size:clamp(26px,3.5vw,36px);max-width:560px;margin-bottom:20px;line-height:1.2;font-weight:400;}
+.visit-info p.lead{color:#5c5c58;font-size:16px;max-width:480px;line-height:1.8;font-weight:300;border-bottom: 1px solid rgba(0,0,0,0.1);padding-bottom: 30px;margin-bottom: 30px;}
+.visit-info .item{display:flex;gap:18px;align-items:center;margin-bottom:22px;}
+.visit-info .item .ic{color:var(--white);font-size:18px;flex-shrink:0;display:flex;}
+.visit-info .item p{font-size:15.5px;font-weight:300;}
+.visit-info .note{font-size:13px;color:var(--muted);margin:16px 0 30px;}
+.atendimento-box{display:flex;align-items:center;gap:16px;border:1px solid rgba(31,55,65,.25);background:#fff;padding:20px 24px;border-radius:10px;max-width:440px;box-shadow:0 4px 18px -8px rgba(0,0,0,.12);transition:border-color .3s ease, box-shadow .3s ease;}
+.atendimento-box:hover{border-color:rgba(31,55,65,.55);box-shadow:0 8px 22px -8px rgba(0,0,0,.18);}
+.atendimento-box .ic{color:var(--gold);}
+.atendimento-box h4{font-size:15.5px;font-weight:600;color:var(--white);margin-bottom:4px;}
+.atendimento-box p{font-size:13px;color:var(--muted);line-height:1.4;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-bottom:36px;}
+@media(max-width:580px){.form-row{grid-template-columns:1fr;gap:36px;}}
+.field input, .field textarea, .field select{width:100%;background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,.4);border-radius:0;color:var(--white);font-size:16px;padding:10px 0;font-family:inherit;font-weight:300;transition: border-color 0.3s ease;}
+.field select option{background:#fff;color:#1a1a1a;}
+.field input::placeholder, .field textarea::placeholder{color:#cfcdc9;opacity:1;}
+.field input:focus, .field textarea:focus, .field select:focus{outline:none;border-bottom-color: var(--gold);}
+.field textarea{resize:none;min-height:50px;}
+.field-full{margin-bottom:36px;}
+.btn2{display:inline-block;background:transparent;border:1px solid rgba(0,0,0,.3);color:var(--white);padding:16px 40px;font-family:'Montserrat';font-weight:600;font-size:14px;letter-spacing:.08em;text-transform:uppercase;border-radius:4px;cursor:pointer;transition: all 0.3s ease;}
+.btn2:hover{border-color: var(--gold);color: #f5f4f2;background: var(--gold);transform:translateY(-2px);box-shadow:0 10px 24px rgba(31,55,65,.25);}
+.privacy{font-size:13px;color:var(--muted);margin-top:20px;}
+.privacy a{text-decoration:underline;color:#cfcdc9;}
+.privacy a:hover{color:var(--gold);}
+.map-embed{width:100%;height:340px;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:50px;}
+.map-embed iframe{width:100%;height:100%;border:0;}
+
+/* UTILITÁRIOS / CALCULADORA */
+.calc-wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;}
+@media(max-width:900px){.calc-wrap{grid-template-columns:1fr;gap:40px;}}
+.calc-card{background:rgba(255,255,255,.02);border:1px solid var(--line);border-radius:14px;padding:44px;}
+.calc-card h3{font-size:20px;margin-bottom:8px;}
+.calc-card .sub{font-size:14px;color:var(--muted);margin-bottom:30px;line-height:1.6;}
+.calc-field{margin-bottom:26px;}
+.calc-field label{display:block;font-size:13px;font-family:'Montserrat';letter-spacing:.03em;color:var(--muted);margin-bottom:8px;text-transform:uppercase;}
+.calc-field input, .calc-field select{width:100%;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:6px;color:var(--white);font-size:16px;padding:12px 14px;font-family:inherit;}
+.calc-field select option{background:#fff;color:#1a1a1a;}
+.calc-field input:focus, .calc-field select:focus{outline:none;border-color:var(--gold);}
+.calc-result{background:rgba(255,255,255,.02);border:1px solid var(--line);border-radius:14px;padding:44px;position:sticky;top:120px;}
+.calc-result h3{font-size:20px;margin-bottom:26px;}
+.calc-row{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);}
+.calc-row:last-of-type{border-bottom:none;}
+.calc-row .label{font-size:14.5px;color:#cfcdc9;}
+.calc-row .value{font-family:'Montserrat';font-weight:600;font-size:16px;}
+.calc-row.highlight{margin-top:14px;padding-top:22px;border-top:2px solid var(--gold);}
+.calc-row.highlight .label{color:#fff;font-weight:500;}
+.calc-row.highlight .value{color:var(--gold);font-size:22px;}
+.calc-disclaimer{font-size:12.5px;color:var(--muted);line-height:1.7;margin-top:28px;padding-top:20px;border-top:1px solid var(--line);}
+.util-cta{margin-top:50px;text-align:center;}
+
+/* CTA BAND */
+.cta-band{background:linear-gradient(135deg, rgba(31,55,65,.08), rgba(255,255,255,.02));border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:70px 0;text-align:center;}
+.cta-band h2{font-size:clamp(24px,3vw,32px);margin-bottom:16px;font-weight:400;}
+.cta-band p{color:var(--muted);font-size:16px;margin-bottom:32px;max-width:560px;margin-left:auto;margin-right:auto;}
+
+/* FOOTER */
+footer{padding:70px 0 0;background:var(--bg);border-top:1px solid var(--line);position:relative;}
+footer::before{content:'';position:absolute;top:-1px;left:0;width:140px;height:2px;background:var(--gold);}
+.footer-grid{display:grid;grid-template-columns:1.3fr 1fr 1.2fr;gap:40px;padding-bottom:50px;}
+.footer-logo{width:180px;max-width:60%;height:auto;margin-bottom:6px;}
+.footer-about{color:var(--muted);font-size:14px;line-height:1.7;margin:18px 0 20px;max-width:340px;}
+.footer-social{display:flex;gap:12px;}
+.footer-social a{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;}
+.footer-social .ig{background:linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7);}
+.footer-social .wa{background:#25D366;}
+.footer-social .li{background:#0A66C2;}
+.footer-social a:hover{opacity:.85;color:#fff;}
+.footer-heading{color:var(--gold);font-family:'Montserrat';font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:18px;}
+.footer-links{display:flex;flex-direction:column;gap:12px;}
+.footer-links a{color:var(--muted);font-size:14.5px;font-weight:300;display:flex;align-items:center;gap:10px;}
+.footer-links a svg{flex-shrink:0;opacity:.8;}
+.footer-links a:hover{color:var(--white);}
+.footer-links a:hover svg{opacity:1;color:var(--gold);}
+.footer-contact p{color:var(--muted);font-size:14.5px;line-height:1.5;font-weight:300;display:flex;align-items:flex-start;gap:10px;margin-bottom:14px;}
+.footer-contact p:last-child{margin-bottom:0;}
+.footer-contact p svg{flex-shrink:0;opacity:.8;margin-top:2px;color:var(--gold);}
+.footer-contact a{color:var(--muted);}
+.footer-contact a:hover{color:var(--gold);}
+.footer-bottom{border-top:1px solid var(--line);padding:24px 0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+.footer-bottom p{color:var(--muted);font-size:13px;letter-spacing:.03em;}
+@media (max-width:860px){
+  .footer-grid{grid-template-columns:1fr;gap:36px;}
+  .footer-bottom{flex-direction:column;text-align:center;}
+}
+
+
+/* AJUSTES TEMA CLARO (permanente) */
+.section-light{background:#fff;color:#1a1a1a;}
+header.scrolled{background:rgba(244,243,240,.92);border-bottom:1px solid var(--line);box-shadow:0 6px 24px -12px rgba(0,0,0,.12);}
+.mobile-nav{background:rgba(244,243,240,.98);}
+.mobile-nav a{color:#1a1a1a;}
+.mobile-close{color:#1a1a1a;}
+.check-card,.solucao-card,.team-card,
+.blog-card,.blog-featured,.calc-card,
+.calc-result,.atendimento-box{background:#fff;box-shadow:0 4px 18px -8px rgba(0,0,0,.12);}
+.check-card p,.solucao-card p,.blog-card p,
+.trabalho-step p,.team-card p.bio,.faq-a,.calc-row .label{color:#4a4a46;}
+.check-card h4,.solucao-card h3,.blog-card h3{color:#1a1a1a;}
+.field input,.field textarea,.field select{color:#1a1a1a;border-bottom-color:rgba(0,0,0,.25);}
+.field input::placeholder,.field textarea::placeholder{color:#7a7a76;}
+.calc-field input,.calc-field select{background:#fff;color:#1a1a1a;border-color:var(--line);}
+.btn-outline{color:#1a1a1a !important;border-color:rgba(0,0,0,.3);}
+.hero .btn-outline,.page-hero .btn-outline{color:#f5f4f2 !important;border-color:rgba(255,255,255,.5);}
+.hero .eyebrow,.page-hero .eyebrow,.quote .eyebrow,.areas .eyebrow{color:var(--gold-light);}
+.page-hero .breadcrumb{color:#d8d6d2;}
+.page-hero .breadcrumb a:hover{color:var(--gold-light);}
+.hero .btn-outline:hover,.page-hero .btn-outline:hover{color:var(--gold) !important;border-color:var(--gold);}
+.visit,.hero,.page-hero,
+.quote,.areas{color:#f5f4f2;}
+.visit-info .item p{color:#2a2a28;}
+.privacy a{color:#4a4a46;}
+.calc-row.highlight .label{color:#1a1a1a;}
+
+
+/* ARTIGO (postagem de blog) */
+.post-hero{padding:150px 24px 60px;text-align:center;}
+.post-hero .tag{font-family:'Montserrat';font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);}
+.post-hero h1{font-size:clamp(28px,4vw,44px);line-height:1.25;font-weight:400;max-width:820px;margin:16px auto 20px;}
+.post-meta{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;color:var(--muted);font-size:14px;margin-top:6px;}
+.post-meta span{display:flex;align-items:center;gap:6px;}
+.post-cover{max-width:1100px;margin:0 auto;padding:0 24px 10px;}
+.post-cover img{width:100%;height:420px;object-fit:cover;border-radius:12px;box-shadow:var(--shadow-soft);}
+.post-body{max-width:760px;margin:0 auto;padding:60px 24px 0;}
+.post-body p{font-size:17px;line-height:1.9;color:#3a3a37;margin-bottom:26px;}
+.post-body h2{font-size:26px;font-weight:600;margin:48px 0 18px;}
+.post-body h3{font-size:20px;font-weight:600;margin:38px 0 14px;}
+.post-body ul{list-style:disc;padding-left:22px;margin-bottom:26px;}
+.post-body li{font-size:16.5px;line-height:1.85;color:#3a3a37;margin-bottom:10px;}
+.post-body blockquote{border-left:3px solid var(--gold);padding:6px 0 6px 24px;margin:34px 0;font-size:19px;font-style:italic;color:#1a1a1a;}
+.post-body a{color:var(--gold);text-decoration:underline;text-underline-offset:3px;}
+.post-body figure{margin:36px 0;}
+.post-body figure img{width:100%;border-radius:10px;}
+.post-body figcaption{font-size:13px;color:var(--muted);margin-top:10px;text-align:center;}
+.post-divider{max-width:760px;margin:56px auto;border:none;border-top:1px solid var(--line);}
+.post-author{max-width:760px;margin:0 auto 70px;display:flex;gap:16px;align-items:center;padding:26px 28px;border:1px solid var(--line);border-radius:12px;}
+.post-author img{width:56px;height:56px;border-radius:50%;object-fit:cover;}
+.post-author h4{font-size:15px;font-weight:600;}
+.post-author p{font-size:13.5px;color:var(--muted);margin:0;}
+.post-share{max-width:760px;margin:0 auto 60px;display:flex;align-items:center;gap:14px;}
+.post-share span{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-family:'Montserrat';}
+.post-related{padding:80px 0;}
+@media(max-width:640px){.post-cover img{height:220px;}.post-body{padding-top:40px;}}
+
+/* Calculadora dentro do artigo, bloco autônomo (não usa classes genéricas .calc-*) */
+.rc-calc{
+  display:grid;grid-template-columns:1fr 1.15fr;gap:0;align-items:stretch;margin:40px 0;
+  border-radius:16px;overflow:hidden;box-shadow:0 20px 50px -20px rgba(31,55,65,.35);
+  isolation:isolate;
+}
+@media(max-width:760px){.rc-calc{grid-template-columns:1fr;}}
+
+.rc-form{background:#fff;padding:36px 34px;display:flex;flex-direction:column;justify-content:flex-start;}
+.rc-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(31,55,65,.08);color:#1F3741;font-family:'Montserrat';font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:7px 14px;border-radius:30px;margin-bottom:18px;width:fit-content;}
+.rc-badge .dot{width:6px;height:6px;border-radius:50%;background:#1F3741;animation:calcPulse 1.8s infinite;flex-shrink:0;}
+@keyframes calcPulse{0%{box-shadow:0 0 0 0 rgba(204,154,63,.5);}70%{box-shadow:0 0 0 8px rgba(204,154,63,0);}100%{box-shadow:0 0 0 0 rgba(204,154,63,0);}}
+.rc-form h3{font-size:21px;margin-bottom:10px;color:#1a1a1a;}
+.rc-form .sub{font-size:14px;color:#5c5c58;margin-bottom:24px;line-height:1.6;}
+.rc-field label{display:block;font-size:12.5px;font-family:'Montserrat';letter-spacing:.03em;color:#8a8a86;margin-bottom:8px;text-transform:uppercase;}
+.rc-money{display:flex;align-items:center;gap:10px;background:#f4f3f0;border:1.5px solid #dedbd4;border-radius:10px;padding:14px 16px;transition:border-color .25s ease, box-shadow .25s ease;}
+.rc-money:focus-within{border-color:#cc9a3f;box-shadow:0 0 0 4px rgba(204,154,63,.12);}
+.rc-money span{font-family:'Montserrat';font-weight:600;color:#8a8a86;font-size:16px;flex-shrink:0;}
+.rc-money input{border:none;background:transparent;padding:0;flex:1;min-width:0;font-size:clamp(19px,4.6vw,26px);font-weight:700;color:#163037;letter-spacing:-.01em;}
+.rc-money input:focus{outline:none;}
+
+.rc-result{
+  position:relative;background:linear-gradient(150deg,#163037 0%,#0f2229 100%);
+  padding:36px 34px;color:#f5f4f2;display:flex;flex-direction:column;justify-content:flex-start;
+  overflow:hidden;
+}
+.rc-result::before{
+  content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;border-radius:50%;
+  background:radial-gradient(circle, rgba(204,154,63,.25), transparent 70%);z-index:0;pointer-events:none;
+}
+.rc-result > *{position:relative;z-index:1;}
+.rc-result h3{font-size:14px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#cc9a3f;margin-bottom:22px;}
+.rc-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 14px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.14);}
+.rc-row:last-of-type{border-bottom:none;}
+.rc-row .label{font-size:14px;color:#cfcdc9;flex:1 1 160px;min-width:0;}
+.rc-row .value{font-family:'Montserrat';font-weight:600;font-size:clamp(16px,4.2vw,22px);color:#fff;margin-left:auto;}
+.rc-row.highlight{margin-top:14px;padding-top:22px;border-top:2px solid #cc9a3f;}
+.rc-row.highlight .label{color:#fff;font-weight:500;}
+.rc-row.highlight .value{color:#e3c489;font-size:clamp(20px,5.5vw,30px);letter-spacing:-.01em;}
+
+.rc-note{max-width:100%;font-size:12.5px;color:#5c5c58;line-height:1.7;margin-top:14px;}
+
+@media(max-width:760px){
+  .rc-calc{border-radius:14px;}
+  .rc-form,.rc-result{padding:28px 24px;}
+}
+@media(max-width:400px){
+  .rc-form,.rc-result{padding:24px 18px;}
+  .rc-money span{font-size:14px;}
+}
+
+/* Aviso legal (Provimento CFOAB 205/2021) */
+.legal-notice{max-width:760px;margin:0 auto 40px;font-size:12px;line-height:1.7;color:var(--muted);padding:18px 4px 0;border-top:1px solid var(--line);}
+
+/* Compartilhar em redes sociais */
+.post-share{flex-wrap:wrap;}
+.share-btn{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0;transition:transform .25s ease, filter .25s ease;}
+.share-btn:hover{transform:translateY(-3px);filter:brightness(1.08);color:#fff;}
+.share-btn.fb{background:#1877F2;}
+.share-btn.x{background:#000;}
+.share-btn.wa{background:#25D366;}
+.share-btn.ig{background:radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);}
+.share-btn svg{width:16px;height:16px;}
+
+/* Selo "em breve" nos próximos posts */
+.blog-card{position:relative;}
+.blog-card.em-breve .thumb{filter:grayscale(35%);}
+.soon-badge{position:absolute;top:14px;left:14px;z-index:2;background:var(--gold);color:#f5f4f2;font-family:'Montserrat';font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:30px;box-shadow:0 4px 12px rgba(0,0,0,.25);}
+/* ===== Tom de azul no rodapé ===== */
+footer{background:#1F3741 !important;border-top-color:rgba(255,255,255,.14) !important;}
+footer::before{background:#7fb0bc !important;}
+.footer-about{color:#c9d6d3 !important;}
+.footer-heading{color:#7fb0bc !important;}
+.footer-links a{color:#c9d6d3 !important;}
+.footer-links a svg{color:#c9d6d3 !important;opacity:.85;}
+.footer-links a:hover,.footer-links a:hover svg{color:#ffffff !important;opacity:1;}
+.footer-contact p{color:#c9d6d3 !important;}
+.footer-contact p svg{color:#7fb0bc !important;}
+.footer-contact a{color:#c9d6d3 !important;}
+.footer-contact a:hover{color:#7fb0bc !important;}
+.footer-bottom{border-top-color:rgba(255,255,255,.14) !important;}
+.footer-bottom p{color:#a3b8b3 !important;}
+@media (max-width:700px){
+  footer{padding-top:50px;}
+  .footer-grid{overflow-x:hidden;}
+}
+
+
+/* Acessibilidade e navegação por teclado */
+.skip-link{position:fixed;left:16px;top:10px;z-index:9999;padding:10px 16px;border-radius:4px;background:#1F3741;color:#fff;transform:translateY(-160%);transition:transform .2s ease;}
+.skip-link:focus{transform:translateY(0);color:#fff;}
+:focus-visible{outline:3px solid #cc9a3f;outline-offset:3px;}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important;}}
+.footer-contact .office-address{font-style:normal;color:var(--muted);font-size:14.5px;line-height:1.5;margin-bottom:14px;}
+@media(max-width:860px){.footer-contact .office-address{color:#c9d6d3;}}
+
+/* Rodape padronizado */
+footer{background:#1F3741!important;border-top-color:rgba(255,255,255,.14)!important;}
+footer::before{background:#7fb0bc!important;}
+.footer-logo{width:180px!important;max-width:60%;height:auto!important;margin-bottom:6px!important;filter:none!important;opacity:1!important;}
+.footer-about,.footer-heading,.footer-links a,.footer-links a svg,.footer-contact p,.footer-contact p svg,.footer-contact a,.footer-contact .office-address,.footer-bottom p{color:#fff!important;}
+.footer-bottom{border-top-color:rgba(255,255,255,.14)!important;}
+
+/* Conteúdo editorial fornecido para os novos artigos */
+.source-article{padding-top:54px;padding-bottom:20px}
+.source-article p.t{margin:0;text-align:justify;hyphens:auto;font-size:15.5px;line-height:1.62;color:#3a444c}
+.source-article p.t + p.t{margin-top:11px}
+.source-article p.lead{font-size:17px;line-height:1.55;color:#20292f;margin:0 0 16px}
+.source-article p.t strong{color:#1b2830;font-weight:600}
+.source-article section{margin-top:26px}
+.source-article h2{font-family:'Inter',sans-serif;font-size:10px;font-weight:700;letter-spacing:.19em;text-transform:uppercase;color:#2c3a43;margin:0 0 12px}
+.source-article .calc,.standalone-calc .calc{background:#fff;border:1px solid #e1ddd3;border-radius:14px;padding:20px 18px}
+.source-article label,.standalone-calc label{display:block;font-size:13.5px;color:#3a444c;margin-bottom:11px;line-height:1.4}
+.source-article .money,.standalone-calc .money{display:flex;align-items:center;gap:9px;border:1px solid #e1ddd3;border-radius:11px;padding:13px 15px;transition:border-color .18s;margin-bottom:14px}
+.source-article .money:focus-within,.standalone-calc .money:focus-within{border-color:#1f3741}
+.source-article .money span,.standalone-calc .money span{font-size:19px;color:#78818a}
+.source-article .money input,.standalone-calc .money input{flex:1;min-width:0;border:0;outline:0;background:transparent;font-family:'Inter',sans-serif;font-size:25px;font-weight:600;color:#1b2830}
+.source-article .result,.standalone-calc .result{background:#1b2830;border-radius:12px;padding:22px 20px;margin-top:16px;color:#e9e5dc}
+.source-article .r-label,.standalone-calc .r-label{font-size:10px;font-weight:700;letter-spacing:.17em;text-transform:uppercase;color:#c49a4a;margin:0 0 7px}
+.source-article .r-big,.standalone-calc .r-big{font-size:42px;line-height:1;color:#e3c489;margin:0}
+.source-article .r-second,.standalone-calc .r-second{margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.14)}
+.source-article .r-mid,.standalone-calc .r-mid{font-size:27px;font-weight:600;color:#fff;line-height:1.05;margin:0}
+.source-article .fine,.standalone-calc .fine{font-size:11.5px;line-height:1.6;color:#78818a;margin:13px 0 0;text-align:justify;hyphens:auto}
+.source-article .warn{margin-top:26px;background:#fff;border:1px solid #e1ddd3;border-left:3px solid #c49a4a;border-radius:11px;padding:17px 18px}
+.source-article .warn h3{font-size:19px;font-weight:600;color:#1b2830;margin:0 0 9px;line-height:1.25}
+.source-article .warn p{font-size:14.5px;line-height:1.55;color:#3a444c;text-align:justify;margin:0}
+.source-article .warn p + p{margin-top:9px}
+.source-article .cta{display:block;margin-top:24px;background:#1b2830;color:#fff;text-align:center;text-decoration:none;font-weight:600;font-size:15px;padding:16px;border-radius:11px}
+.source-article .cta:hover{color:#fff;background:#163037}
+.source-article .share{display:block;width:100%;margin-top:11px;background:transparent;border:0;font:500 13.5px 'Inter',sans-serif;color:#78818a;cursor:pointer;text-decoration:underline;padding:6px}
+.source-article figure{margin:22px 0}
+.source-article figure svg{display:block;width:100%;height:auto;color:#2c3a43}
+.source-article figcaption{font-size:11.5px;color:#78818a;line-height:1.5;margin-top:8px;text-align:left}
+@media(max-width:640px){.source-article{padding-top:38px}.source-article .r-big,.standalone-calc .r-big{font-size:34px}}
+
+</style>
+
+<title>Lucro Presumido: LC 224 e LC 239 | Quege Advocacia</title>
+<meta name="description" content="A LC 239/2026 dobrou o acréscimo da LC 224 na presunção do IRPJ e da CSLL para quem fatura mais de R$ 5 milhões. Veja quanto pesa na sua empresa.">
+<link rel="canonical" href="https://www.quege.adv.br/lucro-presumido-lc-239.html">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Quege Advocacia">
+<meta property="og:url" content="https://www.quege.adv.br/lucro-presumido-lc-239.html">
+<meta property="og:title" content="Lucro Presumido: LC 224 e LC 239 | Quege Advocacia">
+<meta property="og:description" content="A LC 239/2026 dobrou o acréscimo da LC 224 na presunção do IRPJ e da CSLL para quem fatura mais de R$ 5 milhões. Veja quanto pesa na sua empresa.">
+<meta property="og:image" content="https://www.quege.adv.br/imagens/reformatributaria.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lucro Presumido: LC 224 e LC 239 | Quege Advocacia">
+<meta name="twitter:description" content="A LC 239/2026 dobrou o acréscimo da LC 224 na presunção do IRPJ e da CSLL para quem fatura mais de R$ 5 milhões. Veja quanto pesa na sua empresa.">
+<meta name="twitter:image" content="https://www.quege.adv.br/imagens/reformatributaria.jpg">
+<link rel="preload" as="image" href="imagens/reformatributaria.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://www.quege.adv.br/lucro-presumido-lc-239.html#webpage",
+      "url": "https://www.quege.adv.br/lucro-presumido-lc-239.html",
+      "name": "Lucro Presumido: LC 224 e LC 239 | Quege Advocacia",
+      "headline": "O aumento do Lucro Presumido dobrou. Prestador de serviço que fatura R$ 10 milhões vai pagar R$ 108 mil a mais por ano.",
+      "description": "A LC 239/2026 dobrou o acréscimo da LC 224 na presunção do IRPJ e da CSLL para quem fatura mais de R$ 5 milhões. Veja quanto pesa na sua empresa.",
+      "inLanguage": "pt-BR",
+      "datePublished": "2026-12-10",
+      "dateModified": "2026-12-10",
+      "isPartOf": { "@id": "https://www.quege.adv.br/#website" },
+      "publisher": { "@id": "https://www.quege.adv.br/#escritorio" },
+      "image": "https://www.quege.adv.br/imagens/reformatributaria.jpg"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Início", "item": "https://www.quege.adv.br/" },
+        { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.quege.adv.br/blog.html" },
+        { "@type": "ListItem", "position": 3, "name": "Lucro Presumido: LC 239", "item": "https://www.quege.adv.br/lucro-presumido-lc-239.html" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Pular para o conteúdo</a>
+<div class="side-maze-strip" id="sideMazeStrip" aria-hidden="true"></div>
+<script>
+(function(){
+  var el = document.getElementById('sideMazeStrip');
+  if(!el) return;
+  var ticking = false;
+  function update(){
+    var docH = document.documentElement.scrollHeight - window.innerHeight;
+    var pct = docH > 0 ? (window.scrollY / docH) : 0;
+    if(pct > 1) pct = 1;
+    if(pct < 0) pct = 0;
+    el.style.clipPath = 'inset(0 0 ' + ((1 - pct) * 100) + '% 0)';
+    ticking = false;
+  }
+  window.addEventListener('scroll', function(){
+    if(!ticking){
+      requestAnimationFrame(update);
+      ticking = true;
+    }
+  }, {passive:true});
+  update();
+})();
+</script>
+<header>
+  <div class="logo">
+    <a href="index.html"><div class="logo-mark"><img width="100" height="100" src="imagens/logoquegeadv.png" alt="Quege Advocacia" loading="eager" decoding="async"></div></a>
+  </div>
+  <div class="header-right">
+    <nav class="desktop-nav">
+      <a href="index.html" class="">Home</a>
+      <a href="quem-somos.html" class="">Quem Somos</a>
+      <a href="areas-de-atuacao.html" class="">Áreas de Atuação</a>
+      <a href="blog.html" class="active">Blog</a>
+      <a href="imprensa.html" class="">Imprensa</a>
+      <a href="cursos.html" class="">Cursos</a>
+      <a href="utilitarios.html" class="">Utilitários</a>
+      <a href="contato.html" class="">Fale Conosco</a>
+    </nav>
+    <div class="social">
+      <a class="ig" href="https://www.instagram.com/quegeadv/" aria-label="Instagram" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+      <a class="wa" href="https://wa.me/5547984033110?text=Ol%C3%A1%2C%20tudo%20bem%3F%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20conversa%20sobre%20minha%20empresa." aria-label="WhatsApp" target="_blank" rel="noopener"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path></svg></a>
+    </div>
+  </div>
+  <button class="menu-btn" aria-label="Abrir menu" aria-controls="mobileMenu" aria-expanded="false">☰</button>
+</header>
+
+<div class="mobile-nav" id="mobileMenu" role="navigation" aria-label="Menu principal">
+  <button class="mobile-close" aria-label="Fechar menu">✕</button>
+  <a href="index.html" class="">Home</a>
+      <a href="quem-somos.html" class="">Quem Somos</a>
+      <a href="areas-de-atuacao.html" class="">Áreas de Atuação</a>
+      <a href="blog.html" class="active">Blog</a>
+      <a href="imprensa.html" class="">Imprensa</a>
+      <a href="cursos.html" class="">Cursos</a>
+      <a href="utilitarios.html" class="">Utilitários</a>
+      <a href="contato.html" class="">Fale Conosco</a>
+</div>
+
+<section id="main-content" tabindex="-1" class="post-hero">
+  <span class="tag">Para empresas no Lucro Presumido · Lei nova de 24 de novembro de 2026</span>
+  <h1>O aumento do Lucro Presumido dobrou. Prestador de serviço que fatura R$ 10 milhões vai pagar R$ 108 mil a mais por ano.</h1>
+  <p class="breadcrumb"><a href="index.html">Home</a> / <a href="blog.html">Blog</a> / Lucro Presumido: LC 239</p>
+  <div class="post-meta"><span>Quege Advocacia</span></div>
+</section>
+
+<div class="post-cover">
+  <img src="imagens/reformatributaria.jpg" alt="Aumento do Lucro Presumido pela LC 239/2026" width="1600" height="420" decoding="async" loading="eager" fetchpriority="high">
+</div>
+
+<article class="post-body source-article reveal-up">
+<p class="t lead">A Lei Complementar nº 239, publicada em 24 de novembro de 2026, dobrou o aumento que a LC 224 já tinha criado no Lucro Presumido. Para a empresa que fatura mais de R$ 5 milhões por ano, o imposto sobre a parte que passa desse valor sobe de novo em janeiro. Num prestador de serviço que fatura R$ 10 milhões, são cerca de <strong>R$ 108 mil a mais por ano</strong> de IRPJ e CSLL, o dobro do aumento de 2026.</p>
+
+  <section>
+    <h2>O que a lei mudou</h2>
+    <p class="t">No Lucro Presumido, o imposto não incide sobre o lucro de verdade, e sim sobre um percentual do faturamento fixado em lei: 32% para serviços em geral, 8% e 12% para comércio, indústria e serviços hospitalares. Desde 2026, a LC 224/2025 passou a tratar esse regime como benefício fiscal e acrescentou <strong>10%</strong> a esses percentuais, só sobre a receita que passa de R$ 5 milhões no ano.</p>
+    <p class="t">A LC 239/2026 manteve tudo isso e trocou 10% por <strong>20%</strong>. Na prática, para prestador de serviço, o percentual sobre a parte que excede R$ 5 milhões foi de 32% para 35,2% em 2026 e vai a <strong>38,4% em 2027</strong>.</p>
+    <p class="t">• no <strong>imposto de renda</strong>, o novo aumento vale a partir de <strong>1º de janeiro de 2027</strong>;<br>
+    • na <strong>contribuição social</strong>, a partir de <strong>1º de março de 2027</strong>, porque ela só pode subir 90 dias depois da lei;<br>
+    • o limite de <strong>R$ 5 milhões</strong> continua o mesmo, apurado a cada trimestre na proporção de R$ 1,25 milhão.</p>
+  </section>
+
+  <section>
+    <h2>A conta, em números</h2>
+    <p class="t">Para prestador de serviço, cada R$ 1 milhão faturado acima de R$ 5 milhões custava R$ 10.880 a mais por ano com a LC 224. Com a LC 239, passa a custar <strong>R$ 21.760</strong>. Em relação à regra que valia até 2025, o aumento anual de IRPJ e CSLL fica assim:</p>
+    <p class="t">• faturamento de <strong>R$ 7,5 milhões</strong>: R$ 27.200 em 2026 e <strong>R$ 54.400</strong> a partir de 2027;<br>
+    • faturamento de <strong>R$ 10 milhões</strong>: R$ 54.400 em 2026 e <strong>R$ 108.800</strong> a partir de 2027;<br>
+    • faturamento de <strong>R$ 15 milhões</strong>: R$ 108.800 em 2026 e <strong>R$ 217.600</strong> a partir de 2027.</p>
+    <p class="t">Num faturamento de R$ 15 milhões, a carga de IRPJ e CSLL sai de 10,7% para 12,2% do faturamento: <strong>13,5% a mais de imposto</strong>, sem que a empresa tenha lucrado um real a mais.</p>
+  </section>
+
+  <section>
+    <h2>Quanto isso representa na sua empresa</h2>
+    <div class="calc">
+      <label for="fat">Quanto sua empresa de serviços fatura por ano</label>
+      <div class="money"><span>R$</span><input id="fat" inputmode="numeric" value="10.000.000"></div>
+
+      <div class="result">
+        <p class="r-label">Imposto a mais por ano, a partir de 2027</p>
+        <p class="r-big" id="ano">R$&nbsp;108.800</p>
+        <div class="r-second">
+          <p class="r-label">Pago a mais de 2026 a 2030, mantido o faturamento</p>
+          <p class="r-mid" id="cinco">R$&nbsp;483.600</p>
+        </div>
+      </div>
+
+      <p class="fine">Cálculo para prestação de serviços em geral, com percentual de 32%, comparado à regra que valia até 2025. Imposto de renda de 15% mais adicional de 10% sobre a parcela da base que excede R$ 240.000 no ano e contribuição social de 9%, com a receita distribuída igualmente ao longo do ano. Em 2026, a contribuição social subiu só a partir de abril; em 2027, sobe a partir de março. Não inclui PIS, COFINS e ISS, que não mudam. Números de referência, não promessa de resultado.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Por que o aumento pode ser discutido</h2>
+    <p class="t">As duas leis partem da mesma premissa: chamar o Lucro Presumido de benefício fiscal, e cortá-lo como se corta uma renúncia de receita. Mas o Lucro Presumido não é favor do Estado. É uma das formas de apurar a base do imposto de renda previstas no <strong>art. 44 do Código Tributário Nacional</strong>, com os percentuais fixados nos arts. 15 e 20 da Lei nº 9.249/1995.</p>
+    <p class="t">Aumentar o percentual de presunção só para quem fatura mais, sem nenhuma relação com a margem de lucro da atividade, também esbarra na <strong>capacidade contributiva</strong> e na <strong>isonomia</strong>: duas empresas do mesmo ramo e com o mesmo lucro passam a ser tributadas como se lucrassem diferente.</p>
+    <p class="t">A discussão já está nos tribunais. O TRF da 4ª Região, que julga Santa Catarina, Paraná e Rio Grande do Sul, e o TRF da 3ª Região já suspenderam o aumento em casos concretos, mas também há decisões em sentido contrário, e ações no Supremo ainda sem julgamento. A LC 239 não muda os argumentos. Muda o tamanho do que está em jogo.</p>
+  </section>
+
+  <section>
+    <h2>O que fazer até o primeiro pagamento de 2027</h2>
+    <p class="t"><strong>Medir.</strong> Calcular quanto o aumento representa na apuração real da empresa, trimestre a trimestre, a partir das receitas de cada atividade.</p>
+    <p class="t"><strong>Decidir se discute.</strong> O caminho é o mandado de segurança preventivo, que pede para recolher pela regra antiga daqui para frente e para recuperar, com correção pela Selic, o que foi pago a mais desde janeiro de 2026. Quem já discute a LC 224 deve levar a LC 239 ao processo.</p>
+    <p class="t"><strong>Rever o regime.</strong> Com a presunção mais alta, o Lucro Real pode passar a valer a pena para quem tem margem apertada. A escolha de 2027 se faz com o pagamento do primeiro trimestre, no fim de abril, e vale para o ano inteiro.</p>
+  </section>
+
+  <div class="warn">
+    <h3>O aumento não é sobre o faturamento inteiro.</h3>
+    <p>Quem fatura até R$ 5 milhões por ano não paga nada a mais. Acima disso, o percentual maior incide só sobre a parte que passa de R$ 5 milhões. A conta é trimestral, com ajuste no fim do ano, e por isso uma empresa que passa do limite num trimestre pode ter o valor ajustado nos seguintes.</p>
+    <p>Em 2027, a contribuição social de janeiro e fevereiro fica no acréscimo antigo, de 10%, e a de março já no novo, de 20%, no meio do mesmo trimestre. Como dividir isso ainda depende de regra da Receita Federal.</p>
+  </div>
+
+  <a class="cta" id="cta" href="https://wa.me/5547984033110?text=Vi%20a%20nota%20sobre%20o%20aumento%20do%20Lucro%20Presumido%20e%20quero%20saber%20quanto%20isso%20pesa%20na%20minha%20empresa." target="_blank" rel="noopener">Falar com um advogado tributarista</a>
+  <button class="share" id="share">Enviar esta nota para o meu contador</button>
+</article>
+
+<p class="legal-notice">Conteúdo informativo publicado nos termos do Provimento CFOAB nº 205/2021. Não constitui consulta jurídica, oferta de serviços nem promessa de resultado. Cada caso depende de análise individualizada.</p>
+
+<hr class="post-divider">
+
+<div class="post-author">
+  <img src="imagens/felipequege.webp" alt="Autor" loading="lazy" decoding="async">
+  <div>
+    <h4>Quege Advocacia</h4>
+    <p>Assessoria tributária estratégica e preventiva para empresas.</p>
+  </div>
+</div>
+
+<div class="post-share">
+  <span>Compartilhar</span>
+  <a class="share-btn fb" id="shareFb" href="https://www.facebook.com/sharer/sharer.php?u=" target="_blank" rel="noopener" aria-label="Compartilhar no Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12.06C22 6.51 17.52 2 12 2S2 6.51 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.52 1.49-3.92 3.77-3.92 1.09 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.78-1.63 1.58v1.88h2.78l-.44 2.91h-2.34V22c4.78-.76 8.44-4.92 8.44-9.94z"></path></svg></a>
+  <a class="share-btn x" id="shareX" href="https://twitter.com/intent/tweet?url=" target="_blank" rel="noopener" aria-label="Compartilhar no X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7.6 8.7L23.3 22h-7.1l-5.5-7.2L4.4 22H1.3l8.1-9.3L1 2h7.3l5 6.6L18.9 2zm-1.2 18h1.7L7.4 4H5.6l12.1 16z"></path></svg></a>
+  <a class="share-btn wa" id="shareWa" href="https://wa.me/?text=" target="_blank" rel="noopener" aria-label="Compartilhar no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path></svg></a>
+  <a class="share-btn ig" href="https://www.instagram.com/quegeadv/" target="_blank" rel="noopener" aria-label="Ver perfil no Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+</div>
+
+<section class="section" id="contato-blog">
+  <div class="container">
+    <div class="section-head reveal-up" style="margin-bottom:40px;">
+      <div class="section-tag"><span class="dot"></span><span class="eyebrow">Contato</span><span class="line"></span></div>
+      <h2>Vamos conversar sobre o futuro da sua empresa</h2>
+      <p>Entre em contato e agende uma conversa com a nossa equipe.</p>
+    </div>
+  </div>
+  <div class="container visit-wrap">
+    <div class="visit-info reveal-up">
+      <div class="item">
+        <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg></span>
+        <p>Atendimento em Três Barras/SC e Curitiba/PR</p>
+      </div>
+      <div class="item">
+        <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></span>
+        <p>(47) 98403-3110</p>
+      </div>
+      <div class="item">
+        <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg></span>
+        <p>contato@quege.adv.br</p>
+      </div>
+      <div class="item">
+        <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></span>
+        <p>SEG - SEX: 8h - 12h | 13h30 - 18h</p>
+      </div>
+
+      <p class="note">Horários especiais de atendimento, conforme necessidade.</p>
+
+      <div class="atendimento-box">
+        <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg></div>
+        <div><h4>Atendimento Online</h4><p>Mediante confirmação de disponibilidade</p></div>
+      </div>
+    </div>
+
+    <form id="contatoForm" action="https://formsubmit.co/contato@quege.adv.br" method="POST" class="reveal-up">
+      <input type="hidden" name="_next" value="https://wa.me/5547984033110?text=Ol%C3%A1%2C%20enviei%20uma%20mensagem%20pelo%20site%20e%20gostaria%20de%20conversar%20com%20a%20equipe%20da%20Quege.">
+      <input type="hidden" name="_subject" value="Nova solicitação de contato pelo site">
+      <input type="hidden" name="_template" value="table">
+      <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden;">
+      <div class="form-row">
+        <div class="field"><input id="nome" name="Nome" type="text" placeholder="Nome" autocomplete="given-name" minlength="2" maxlength="60" required aria-label="Nome"></div>
+        <div class="field"><input id="sobrenome" name="Sobrenome" type="text" placeholder="Sobrenome" autocomplete="family-name" maxlength="60" aria-label="Sobrenome"></div>
+      </div>
+      <div class="form-row">
+        <div class="field"><input id="email" name="email" type="email" placeholder="E-mail" autocomplete="email" maxlength="100" required aria-label="E-mail"></div>
+        <div class="field"><input id="telefone" name="Telefone" type="tel" placeholder="(00) 00000-0000" autocomplete="tel" pattern="\(?\d{2}\)?\s?\d{4,5}-?\d{4}" title="Informe um telefone válido, ex: (47) 98403-3110" required aria-label="(00) 00000-0000"></div>
+      </div>
+      <div class="field field-full">
+        <select id="assunto" name="Assunto" aria-label="Assunto">
+          <option value="">Assunto (opcional)</option>
+          <option>Planejamento Tributário</option>
+          <option>Recuperação de Créditos</option>
+          <option>Contencioso Tributário</option>
+          <option>Proteção Patrimonial e Sucessória</option>
+          <option>Direito Societário</option>
+          <option>Direito Bancário</option>
+          <option>Recuperação Judicial, Extrajudicial e Reestruturação de Passivo</option>
+          <option>Reforma Tributária (IBS/CBS)</option>
+          <option>Outro assunto</option>
+        </select>
+      </div>
+      <div class="field field-full"><textarea id="mensagem" name="Mensagem" placeholder="Mensagem" minlength="10" maxlength="1500" required aria-label="Mensagem"></textarea></div>
+
+      <button type="submit" class="btn2" id="contatoBtn">Enviar mensagem</button>
+      <p class="privacy">Ao enviar, você concorda com nossa <a href="politica-de-privacidade.html">Política de Privacidade</a>.</p>
+      <p id="contatoMsg" role="status" aria-live="polite" style="display:none;margin-top:16px;padding:14px 18px;border-radius:8px;font-family:'Montserrat';font-weight:600;font-size:14px;"></p>
+    </form>
+  </div>
+
+  <div class="container">
+    <div class="map-embed reveal-up">
+      <iframe src="https://www.google.com/maps?q=Rodovia+Ot%C3%A1vio+Tabalipa%2C+Km+17%2C+Tr%C3%AAs+Barras%2C+SC&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa - Três Barras/SC"></iframe>
+    </div>
+  </div>
+</section>
+
+<a class="wa-float" href="https://wa.me/5547984033110?text=Ol%C3%A1%2C%20tudo%20bem%3F%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20conversa%20sobre%20minha%20empresa." aria-label="WhatsApp" target="_blank" rel="noopener">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path></svg>
+</a>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img class="footer-logo" src="imagens/logoquegeadv.webp" alt="Quege Advocacia" loading="lazy" decoding="async" width="180" height="180">
+        <p class="footer-about">Quege Advocacia. Assessoria jurídica estratégica e preventiva para empresas, com atuação tributária, societária, bancária e patrimonial.</p>
+        <div class="footer-social">
+          <a class="ig" href="https://www.instagram.com/quegeadv/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+          <a class="wa" href="https://wa.me/5547984033110?text=Ol%C3%A1%2C%20tudo%20bem%3F%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20conversa%20sobre%20minha%20empresa." target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path></svg></a>
+          <a class="li" href="https://www.linkedin.com/in/felipequege/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg></a>
+        </div>
+      </div>
+
+      <div class="footer-nav">
+        <div class="footer-heading">Navegação</div>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="quem-somos.html">Quem Somos</a>
+          <a href="areas-de-atuacao.html">Áreas de Atuação</a>
+          <a href="cursos.html">Cursos</a>
+          <a href="blog.html">Blog</a>
+          <a href="imprensa.html">Imprensa</a>
+          <a href="utilitarios.html">Utilitários</a>
+          <a href="contato.html">Fale Conosco</a>
+          <a href="politica-de-privacidade.html">Política de Privacidade</a>
+        </div>
+      </div>
+
+      <div class="footer-contact">
+        <div class="footer-heading">Contato</div>
+        <p>Atendimento em Três Barras/SC e Curitiba/PR</p>
+        <address class="office-address">Sede: Rodovia Otávio Tabalipa, s/n, Km 17, Três Barras/SC, CEP 89490-000<br>Filial: Rua Castro, 42, 2º andar, Água Verde, Curitiba/PR, CEP 80620-300</address>
+        <p>(47) 98403-3110</p>
+        <p><a href="mailto:contato@quege.adv.br">contato@quege.adv.br</a></p>
+        <p>SEG - SEX: 8h - 12h | 13h30 - 18h</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 Quege Advocacia. Todos os direitos reservados.</p>
+      <p>Quege Sociedade de Advocacia · CNPJ 57.225.734/0001-96 · Registro OAB/SC nº 10.547</p>
+      <p>Advogado responsável: Felipe Matheus da Silveira Quege · OAB/PR 116.795 · OAB/SC 71.369-A</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+// HEADER SCROLL
+const header = document.querySelector('header');
+if(header){
+  const onScroll = () => { header.classList.toggle('scrolled', window.scrollY > 40); };
+  window.addEventListener('scroll', onScroll); onScroll();
+}
+
+// MENU MOBILE
+const menuBtn = document.querySelector('.menu-btn');
+const mobileNav = document.querySelector('.mobile-nav');
+if(menuBtn && mobileNav){
+  const mobileClose = mobileNav.querySelector('.mobile-close');
+  const setMenuOpen = (open) => {
+    mobileNav.classList.toggle('open', open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+    document.body.style.overflow = open ? 'hidden' : '';
+    if(open && mobileClose) mobileClose.focus();
+    if(!open) menuBtn.focus();
+  };
+  menuBtn.addEventListener('click', () => setMenuOpen(true));
+  mobileNav.querySelectorAll('a, .mobile-close').forEach(el => el.addEventListener('click', () => setMenuOpen(false)));
+  document.addEventListener('keydown', (event) => { if(event.key === 'Escape' && mobileNav.classList.contains('open')) setMenuOpen(false); });
+}
+
+// REVEAL ON SCROLL
+const revealEls = document.querySelectorAll('.reveal-up');
+if(revealEls.length){
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('is-visible'); });
+  }, {threshold:.15});
+  revealEls.forEach(el => io.observe(el));
+}
+
+// COMPARTILHAR NAS REDES SOCIAIS
+// Preenche os links reais com a URL, o título e um texto-convite para compartilhamento
+(function(){
+  var url   = encodeURIComponent(location.href);
+  var title = encodeURIComponent(document.title);
+  var shareText = encodeURIComponent("O aumento do Lucro Presumido dobrou: entenda os efeitos da LC 224 e da LC 239.");
+  var fb = document.getElementById('shareFb');
+  var x  = document.getElementById('shareX');
+  var wa = document.getElementById('shareWa');
+  if(fb) fb.href = 'https://www.facebook.com/sharer/sharer.php?u=' + url + '&quote=' + shareText;
+  if(x)  x.href  = 'https://twitter.com/intent/tweet?url=' + url + '&text=' + shareText;
+  if(wa) wa.href = 'https://wa.me/?text=' + shareText + '%20' + url;
+})();
+
+// CALCULADORA - LUCRO PRESUMIDO LC 224/2025 E LC 239/2026 (bloco inserido)
+(function(){
+  var fat = document.getElementById('fat');
+  if(!fat) return;
+  var LIMITE = 5000000, PRESUNCAO = 0.32;
+  var brl = function(v){
+    return new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0}).format(v);
+  };
+
+  function irpj(b){ return b*0.15 + Math.max(0, b-240000)*0.10; }
+  function csll(b){ return b*0.09; }
+  // ai e ac: acréscimo médio do ano no percentual do IRPJ e da CSLL
+  function imposto(anual, ai, ac){
+    var exc = Math.max(0, anual-LIMITE), ate = Math.min(anual, LIMITE);
+    return irpj(PRESUNCAO*(ate + exc*(1+ai))) + csll(PRESUNCAO*(ate + exc*(1+ac)));
+  }
+
+  function calc(){
+    var anual = parseInt((fat.value||'').replace(/\D/g,'')||'0',10);
+    var antes = imposto(anual, 0, 0);
+    var a2026 = imposto(anual, 0.10, 0.10*9/12) - antes;          // LC 224: CSLL só de abril a dezembro
+    var a2027 = imposto(anual, 0.20, (0.10*2 + 0.20*10)/12) - antes; // LC 239: CSLL +20% a partir de março
+    var pleno = imposto(anual, 0.20, 0.20) - antes;               // a partir de 2028
+
+    document.getElementById('ano').textContent   = brl(pleno);
+    document.getElementById('cinco').textContent = brl(a2026 + a2027 + 3*pleno);
+  }
+
+  fat.addEventListener('input', function(){
+    var n = parseInt(fat.value.replace(/\D/g,'')||'0',10);
+    fat.value = n ? n.toLocaleString('pt-BR') : '';
+    calc();
+  });
+  fat.addEventListener('focus', function(){ fat.select(); });
+
+  var shareBtn = document.getElementById('share');
+  if(shareBtn){
+    shareBtn.addEventListener('click', function(){
+      var url = location.href;
+      var txt = 'A LC 239/2026 dobrou o aumento do Lucro Presumido para quem fatura mais de R$ 5 milhões. Nota informativa: ';
+      if(navigator.share){ navigator.share({title:'Lucro Presumido - LC 239/2026', text:txt, url:url}).catch(function(){}); }
+      else { window.open('https://wa.me/?text='+encodeURIComponent(txt+url),'_blank'); }
+    });
+  }
+
+  calc();
+})();
+</script>
+<script id="site-event-tracking">
+(function(){
+  window.trackSiteEvent = function(name, params){
+    params = params || {};
+    params.page_path = location.pathname;
+    if(typeof window.gtag === 'function'){
+      window.gtag('event', name, params);
+    }else{
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push(Object.assign({event:name}, params));
+    }
+  };
+  document.addEventListener('click', function(event){
+    var link = event.target.closest('a');
+    if(!link) return;
+    var href = link.getAttribute('href') || '';
+    var placement = link.closest('header') ? 'header' : link.closest('footer') ? 'footer' : link.classList.contains('wa-float') ? 'floating' : 'content';
+    if(href.indexOf('wa.me') !== -1){
+      window.trackSiteEvent('whatsapp_click', {placement:placement, link_text:(link.textContent || link.getAttribute('aria-label') || 'WhatsApp').trim()});
+    }else if(link.matches('.btn-primary,.btn2,.btn-mini,.readmore')){
+      window.trackSiteEvent('cta_click', {placement:placement, link_text:(link.textContent || '').trim(), link_url:href});
+    }
+  });
+  document.addEventListener('submit', function(event){
+    window.trackSiteEvent('form_submit_attempt', {form_id:event.target.id || 'formulario'});
+  });
+})();
+</script>
+</body>
+</html>
