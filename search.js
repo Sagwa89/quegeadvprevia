@@ -8,12 +8,22 @@
     .replace(/[^a-z0-9]+/g, ' ')
     .trim();
 
+  const pageFile = () => window.location.pathname.split('/').filter(Boolean).pop() || 'index.html';
+  const contextualSearchUrl = () => {
+    if (document.body.classList.contains('search-page')) return 'busca.html';
+    return `busca.html?from=${encodeURIComponent(pageFile())}`;
+  };
+
+  document.querySelectorAll('.site-search-trigger').forEach((trigger) => {
+    if (!document.body.classList.contains('search-page')) trigger.href = contextualSearchUrl();
+  });
+
   function openSearch(event) {
     if (!(event.ctrlKey || event.metaKey) || event.key.toLowerCase() !== 'k') return;
     event.preventDefault();
     const input = document.querySelector('[data-search-input]');
     if (input) input.focus();
-    else window.location.href = 'busca.html';
+    else window.location.href = contextualSearchUrl();
   }
 
   document.addEventListener('keydown', openSearch);
@@ -24,7 +34,10 @@
   const input = form.querySelector('[data-search-input]');
   const resultsNode = document.querySelector('[data-search-results]');
   const statusNode = document.querySelector('[data-search-status]');
+  const suggestionsNode = document.querySelector('[data-search-suggestions]');
   const filterButtons = Array.from(document.querySelectorAll('[data-search-filter]'));
+  const searchParams = new URLSearchParams(window.location.search);
+  const sourcePage = searchParams.get('from') || '';
   const mobileMenu = document.getElementById('mobileMenu');
   document.querySelector('.menu-btn')?.addEventListener('click', () => mobileMenu?.classList.add('open'));
   document.querySelector('.mobile-close')?.addEventListener('click', () => mobileMenu?.classList.remove('open'));
@@ -96,6 +109,103 @@
     });
   }
 
+  const popularSuggestions = [
+    'Direito Tributário',
+    'Direito Societário',
+    'Direito Bancário',
+    'Lucro Presumido',
+    'Recuperação de Créditos',
+    'Reforma Tributária'
+  ];
+
+  function suggestionLabels(query) {
+    const value = normalize(query);
+    const related = [];
+    if (value.includes('lucro') || value.includes('tribut')) related.push('Planejamento Tributário', 'Reforma Tributária', 'Equiparação Hospitalar');
+    if (value.includes('societ') || value.includes('empresa')) related.push('Proteção Patrimonial', 'Recuperação Judicial', 'Processos Societários');
+    if (value.includes('banc') || value.includes('credito')) related.push('Direito Bancário', 'Recuperação de Créditos', 'Cooperativas de Crédito');
+    return [...new Set(related.concat(popularSuggestions))]
+      .filter((label) => normalize(label) !== value)
+      .slice(0, 6);
+  }
+
+  function renderSuggestions(query) {
+    const label = document.createElement('span');
+    label.className = 'suggestions-label';
+    label.textContent = query ? 'Pesquisas relacionadas' : 'Sugestões';
+    const fragment = document.createDocumentFragment();
+    fragment.appendChild(label);
+    suggestionLabels(query).forEach((text) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'suggestion-chip';
+      button.textContent = text;
+      button.addEventListener('click', () => {
+        input.value = text;
+        submitSearch();
+        input.focus();
+      });
+      fragment.appendChild(button);
+    });
+    suggestionsNode.replaceChildren(fragment);
+  }
+
+  function itemPage(item) {
+    try {
+      return new URL(item.url, window.location.href).pathname.split('/').filter(Boolean).pop() || 'index.html';
+    } catch (error) {
+      return item.url;
+    }
+  }
+
+  function resultCard(item, query, currentPage) {
+    const card = document.createElement('a');
+    card.className = 'search-result';
+    card.href = item.url;
+    const type = document.createElement('span');
+    type.className = 'result-type';
+    type.textContent = item.type;
+    if (currentPage) {
+      const badge = document.createElement('span');
+      badge.className = 'current-page-badge';
+      badge.textContent = 'Página atual';
+      type.appendChild(badge);
+    }
+    const title = document.createElement('h2');
+    appendHighlighted(title, item.title, query);
+    const description = document.createElement('p');
+    appendHighlighted(description, item.description || item.content.slice(0, 220), query);
+    const url = document.createElement('span');
+    url.className = 'result-url';
+    url.textContent = item.url;
+    card.append(type, title, description, url);
+    return card;
+  }
+
+  function resultSection(title, subtitle, matches, query, currentPage) {
+    const section = document.createElement('section');
+    section.className = `search-section${currentPage ? ' current' : ''}`;
+    const head = document.createElement('div');
+    head.className = 'search-section-head';
+    const heading = document.createElement('h2');
+    heading.textContent = title;
+    const detail = document.createElement('p');
+    detail.textContent = subtitle;
+    head.append(heading, detail);
+    section.appendChild(head);
+    if (!matches.length) {
+      const empty = document.createElement('div');
+      empty.className = 'section-empty';
+      empty.textContent = currentPage
+        ? 'O termo não aparece nesta página. Veja os resultados encontrados no restante do site.'
+        : 'Nenhum outro conteúdo corresponde a esta pesquisa.';
+      section.appendChild(empty);
+    } else {
+      matches.forEach(({ item }) => section.appendChild(resultCard(item, query, currentPage)));
+    }
+    return section;
+  }
+
   function emptyState(hasQuery) {
     const box = document.createElement('div');
     box.className = 'search-empty';
@@ -107,7 +217,9 @@
     links.className = 'quick-links';
     ['Direito Tributário', 'Direito Societário', 'Lucro Presumido', 'Lei do Bem'].forEach((label) => {
       const link = document.createElement('a');
-      link.href = `busca.html?q=${encodeURIComponent(label)}`;
+      const params = new URLSearchParams({ q: label });
+      if (sourcePage) params.set('from', sourcePage);
+      link.href = `busca.html?${params.toString()}`;
       link.textContent = label;
       links.appendChild(link);
     });
@@ -119,6 +231,7 @@
     const query = input.value.trim();
     const phrase = normalize(query);
     const terms = phrase.split(' ').filter((term) => term.length > 1);
+    renderSuggestions(query);
     if (!terms.length) {
       statusNode.textContent = '';
       emptyState(false);
@@ -130,28 +243,38 @@
       .sort((a, b) => b.points - a.points)
       .slice(0, 40);
     statusNode.textContent = `${matches.length} ${matches.length === 1 ? 'resultado encontrado' : 'resultados encontrados'} para “${query}”`;
-    if (!matches.length) {
+    if (!matches.length && !sourcePage) {
       emptyState(true);
       return;
     }
     const fragment = document.createDocumentFragment();
-    matches.forEach(({ item }) => {
-      const card = document.createElement('a');
-      card.className = 'search-result';
-      card.href = item.url;
-      const type = document.createElement('span');
-      type.className = 'result-type';
-      type.textContent = item.type;
-      const title = document.createElement('h2');
-      appendHighlighted(title, item.title, query);
-      const description = document.createElement('p');
-      appendHighlighted(description, item.description || item.content.slice(0, 220), query);
-      const url = document.createElement('span');
-      url.className = 'result-url';
-      url.textContent = item.url;
-      card.append(type, title, description, url);
-      fragment.appendChild(card);
-    });
+    if (sourcePage) {
+      const currentMatches = matches.filter(({ item }) => itemPage(item) === sourcePage);
+      const otherMatches = matches.filter(({ item }) => itemPage(item) !== sourcePage);
+      const sourceItem = index.find((item) => itemPage(item) === sourcePage);
+      fragment.appendChild(resultSection(
+        'Nesta página',
+        sourceItem ? sourceItem.title : sourcePage,
+        currentMatches,
+        query,
+        true
+      ));
+      fragment.appendChild(resultSection(
+        'Outros resultados no site',
+        `${otherMatches.length} ${otherMatches.length === 1 ? 'conteúdo relacionado' : 'conteúdos relacionados'}`,
+        otherMatches,
+        query,
+        false
+      ));
+    } else {
+      fragment.appendChild(resultSection(
+        'Resultados em todo o site',
+        `${matches.length} ${matches.length === 1 ? 'conteúdo encontrado' : 'conteúdos encontrados'}`,
+        matches,
+        query,
+        false
+      ));
+    }
     resultsNode.replaceChildren(fragment);
   }
 
@@ -173,7 +296,7 @@
     render();
   }));
 
-  const initialQuery = new URLSearchParams(window.location.search).get('q') || '';
+  const initialQuery = searchParams.get('q') || '';
   input.value = initialQuery;
   loadIndex().then(render).catch(() => {
     statusNode.textContent = 'A busca está temporariamente indisponível.';
