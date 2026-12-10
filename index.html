@@ -259,7 +259,7 @@ nav a:hover::after{transform:scaleX(1);}
 .sobre-body .btn-outline{margin-top:10px;}
 
 /* EQUIPE (Quem Somos) */
-.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;}
 @media(max-width:900px){.team-grid{grid-template-columns:repeat(2,1fr);}}
 @media(max-width:600px){.team-grid{grid-template-columns:1fr;}}
 .team-card{width:100%;transition: transform 0.4s cubic-bezier(.22,1,.36,1);background:rgba(255,255,255,.02);border:1px solid var(--line);border-radius:10px;overflow:hidden;}
@@ -272,6 +272,9 @@ nav a:hover::after{transform:scaleX(1);}
 .team-card span.role{font-size:14px;color:var(--gold-soft);display:block;margin-top:2px;}
 .team-card span.oab{display:block;font-size:12px;color:var(--muted);margin-top:2px;margin-bottom:14px;}
 .team-card p.bio{font-size:13.5px;color:#cfcdc9;line-height:1.7;}
+.support-team{margin-top:56px;max-width:620px;}
+.support-team .team-grid{grid-template-columns:1fr;}
+.support-team h3{font-size:30px;margin:8px 0 22px;}
 
 /* ÁREAS DE ATUAÇÃO (cards com imagem+icone) */
 .areas-cards-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;}
@@ -520,19 +523,19 @@ footer::before{background:#7fb0bc!important;}
 .footer-bottom{border-top-color:rgba(255,255,255,.14)!important;}
 </style>
 <noscript><style>.reveal-up{opacity:1!important;transform:none!important;}</style></noscript>
-<title>Quege Sociedade de Advocacia | Direito Tributário em SC e PR</title>
-<meta name="description" content="Quege Sociedade de Advocacia: assessoria em direito tributário, planejamento fiscal e contencioso. Sede em Três Barras/SC e filial em Curitiba/PR.">
+<title>Quege Advocacia | Direito Tributário e Empresarial</title>
+<meta name="description" content="Assessoria estratégica em Direito Tributário, Societário e Bancário, proteção patrimonial, recuperação judicial e reestruturação de passivos.">
 <link rel="canonical" href="https://www.quege.adv.br/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:site_name" content="Quege Sociedade de Advocacia">
+<meta property="og:site_name" content="Quege Advocacia">
 <meta property="og:url" content="https://www.quege.adv.br/">
-<meta property="og:title" content="Quege Sociedade de Advocacia | Direito Tributário em SC e PR">
-<meta property="og:description" content="Quege Sociedade de Advocacia: assessoria em direito tributário, planejamento fiscal e contencioso. Sede em Três Barras/SC e filial em Curitiba/PR.">
+<meta property="og:title" content="Quege Advocacia | Direito Tributário e Empresarial">
+<meta property="og:description" content="Assessoria estratégica em Direito Tributário, Societário e Bancário, proteção patrimonial, recuperação judicial e reestruturação de passivos.">
 <meta property="og:image" content="https://www.quege.adv.br/imagens/logoquegeadv.webp">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Quege Sociedade de Advocacia | Direito Tributário em SC e PR">
-<meta name="twitter:description" content="Quege Sociedade de Advocacia: assessoria em direito tributário, planejamento fiscal e contencioso. Sede em Três Barras/SC e filial em Curitiba/PR.">
+<meta name="twitter:title" content="Quege Advocacia | Direito Tributário e Empresarial">
+<meta name="twitter:description" content="Assessoria estratégica em Direito Tributário, Societário e Bancário, proteção patrimonial, recuperação judicial e reestruturação de passivos.">
 <meta name="twitter:image" content="https://www.quege.adv.br/imagens/logoquegeadv.webp">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#1F3741">
@@ -544,7 +547,7 @@ footer::before{background:#7fb0bc!important;}
       "@type": "WebSite",
       "@id": "https://www.quege.adv.br/#website",
       "url": "https://www.quege.adv.br/",
-      "name": "Quege Sociedade de Advocacia",
+      "name": "Quege Advocacia",
       "inLanguage": "pt-BR",
       "publisher": {
         "@id": "https://www.quege.adv.br/#escritorio"
@@ -553,9 +556,9 @@ footer::before{background:#7fb0bc!important;}
     {
       "@type": "LegalService",
       "@id": "https://www.quege.adv.br/#escritorio",
-      "name": "Quege Sociedade de Advocacia",
+      "name": "Quege Advocacia",
       "url": "https://www.quege.adv.br/",
-      "description": "Assessoria em direito tributário, planejamento fiscal, contencioso e proteção patrimonial.",
+      "description": "Assessoria estratégica em Direito Tributário, Societário e Bancário, proteção patrimonial, recuperação judicial e reestruturação de passivos.",
       "logo": "https://www.quege.adv.br/imagens/logoquegeadv.webp",
       "image": "https://www.quege.adv.br/imagens/logoquegeadv.webp",
       "address": [
@@ -581,11 +584,12 @@ footer::before{background:#7fb0bc!important;}
       "email": "contato@quege.adv.br",
       "legalName": "Quege Sociedade de Advocacia",
       "identifier": "OAB/SC nº 10.547",
-      "employee": {
-        "@type": "Person",
-        "name": "Felipe Matheus da Silveira Quege",
-        "honorificSuffix": "OAB/PR 116.795; OAB/SC 71.369-A"
-      },
+      "employee": [
+        { "@id": "https://www.quege.adv.br/#felipe-quege" },
+        { "@id": "https://www.quege.adv.br/#marcelo-bitencourt" },
+        { "@id": "https://www.quege.adv.br/#paola-cozzolino" },
+        { "@id": "https://www.quege.adv.br/#gabrielle-garrett" }
+      ],
       "areaServed": [
         "Três Barras",
         "Curitiba",
@@ -594,15 +598,55 @@ footer::before{background:#7fb0bc!important;}
       ],
       "sameAs": [
         "https://www.instagram.com/quegeadv/",
-        "https://www.linkedin.com/in/felipequege/"
+        "https://www.linkedin.com/company/quege-sociedade-de-advocacia/"
       ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.quege.adv.br/#felipe-quege",
+      "name": "Felipe Matheus da Silveira Quege",
+      "jobTitle": "Advogado tributarista e sócio-fundador",
+      "honorificSuffix": "OAB/PR 116.795; OAB/SC 71.369-A",
+      "image": "https://www.quege.adv.br/imagens/felipe-quege-2026-web.jpg",
+      "worksFor": { "@id": "https://www.quege.adv.br/#escritorio" },
+      "sameAs": ["https://www.linkedin.com/in/felipequege/"]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.quege.adv.br/#marcelo-bitencourt",
+      "name": "Marcelo Bitencourt de Campos",
+      "jobTitle": "Advogado tributarista e contador",
+      "honorificSuffix": "OAB/PR 27.457",
+      "image": "https://www.quege.adv.br/imagens/marcelo-bitencourt-2026-web.jpg",
+      "worksFor": { "@id": "https://www.quege.adv.br/#escritorio" },
+      "sameAs": ["https://www.linkedin.com/in/marcelo-bitencourt-de-campos-ba255918/"]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.quege.adv.br/#paola-cozzolino",
+      "name": "Paola Cozzolino dos Santos",
+      "jobTitle": "Advogada tributarista",
+      "honorificSuffix": "OAB/PR 98.268",
+      "image": "https://www.quege.adv.br/imagens/paola-cozzolino-2026-web.jpg",
+      "worksFor": { "@id": "https://www.quege.adv.br/#escritorio" },
+      "sameAs": ["https://www.linkedin.com/in/paola-cozzolino-dos-santos-240996/"]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.quege.adv.br/#gabrielle-garrett",
+      "name": "Gabrielle Gonçalves Garrett",
+      "jobTitle": "Advogada",
+      "honorificSuffix": "OAB/SC 71.960",
+      "image": "https://www.quege.adv.br/imagens/gabrielle-garrett-2026-web.jpg",
+      "worksFor": { "@id": "https://www.quege.adv.br/#escritorio" },
+      "sameAs": ["https://www.linkedin.com/in/gabrielle-garrett-a87749325/"]
     },
     {
       "@type": "WebPage",
       "@id": "https://www.quege.adv.br/#webpage",
       "url": "https://www.quege.adv.br/",
-      "name": "Quege Sociedade de Advocacia | Direito Tributário em SC e PR",
-      "description": "Quege Sociedade de Advocacia: assessoria em direito tributário, planejamento fiscal e contencioso. Sede em Três Barras/SC e filial em Curitiba/PR.",
+      "name": "Quege Advocacia | Direito Tributário e Empresarial",
+      "description": "Assessoria estratégica em Direito Tributário, Societário e Bancário, proteção patrimonial, recuperação judicial e reestruturação de passivos.",
       "inLanguage": "pt-BR",
       "isPartOf": {
         "@id": "https://www.quege.adv.br/#website"
@@ -682,7 +726,7 @@ if(!location.hash){window.scrollTo(0,0);}</script>
 <section class="hero" id="top" tabindex="-1">
   <div class="hero-content">
     <h1><span>Estratégia jurídica para&nbsp;a</span> <span>evolução do seu negócio</span><svg class="hero-underline" id="heroUnderline"><path id="heroUnderlinePath" d=""></path></svg></h1>
-    <p>Assessoria tributária estratégica e preventiva, planejamento fiscal, recuperação de créditos, proteção patrimonial e sucessória.</p>
+    <p>Assessoria estratégica em Direito Tributário, Societário e Bancário, proteção patrimonial, recuperação judicial e reestruturação de passivos.</p>
   </div>
   <img class="hero-mobile-img" src="imagens/damadajustica2.webp" alt="Advocacia tributária e patrimonial" width="800" height="600" loading="eager" decoding="async">
 </section>
@@ -702,7 +746,7 @@ if(!location.hash){window.scrollTo(0,0);}</script>
       <div class="sobre-body">
         <div class="section-tag"><span class="dot"></span><span class="eyebrow">Sobre Nós</span><span class="line"></span></div>
         <h2>Uma equipe próxima, técnica e comprometida com resultado</h2>
-        <p>Somos a Quege Sociedade de Advocacia, um escritório especializado em direito tributário, patrimonial e sucessório, formado por profissionais que unem profundidade técnica a uma atuação próxima do cliente. Acreditamos que boa assessoria jurídica nasce do entendimento real do negócio de cada empresa que atendemos.</p>
+        <p>Somos a Quege Advocacia, um escritório especializado em direito tributário e empresarial, com atuação societária, bancária, patrimonial, sucessória e em reestruturação de passivos. Unimos profundidade técnica a uma atuação próxima do cliente e ao entendimento real de cada negócio.</p>
         <p>Nossa equipe acompanha de perto cada etapa do trabalho, da análise inicial à execução, com transparência e comunicação direta em todas as decisões.</p>
       </div>
     </div>
@@ -716,7 +760,7 @@ if(!location.hash){window.scrollTo(0,0);}</script>
     <div class="equipe-underline"></div>
     <div class="team-grid reveal-up">
       <div class="team-card">
-        <img class="photo" src="imagens/felipequege.webp" alt="Felipe Quege, advogado tributarista em Curitiba e Três Barras" width="600" height="700" loading="lazy" decoding="async">
+        <img class="photo" src="imagens/felipe-quege-2026-web.jpg" alt="Felipe Quege, advogado tributarista em Curitiba e Três Barras" width="1200" height="1800" loading="lazy" decoding="async">
         <div class="info">
           <h4>Felipe Quege</h4>
           <span class="role">Sócio-Fundador</span>
@@ -726,7 +770,7 @@ if(!location.hash){window.scrollTo(0,0);}</script>
         </div>
       </div>
       <div class="team-card">
-        <img class="photo" src="marcelo.webp" alt="Marcelo Bitencourt de Campos, advogado tributarista" width="600" height="700" loading="lazy" decoding="async">
+        <img class="photo" src="imagens/marcelo-bitencourt-2026-web.jpg" alt="Marcelo Bitencourt de Campos, advogado tributarista" width="1200" height="1800" loading="lazy" decoding="async">
         <div class="info">
           <h4>Marcelo Bitencourt de Campos</h4>
           <span class="role">Advogado Tributarista e Contador</span>
@@ -735,12 +779,36 @@ if(!location.hash){window.scrollTo(0,0);}</script>
         </div>
       </div>
       <div class="team-card">
-        <img class="photo" src="paola.webp" alt="Paola, advogada da equipe tributária" width="600" height="700" loading="lazy" decoding="async">
+        <img class="photo" src="imagens/paola-cozzolino-2026-web.jpg" alt="Paola Cozzolino dos Santos, advogada tributarista" width="1200" height="1800" loading="lazy" decoding="async">
         <div class="info">
           <h4>Paola Cozzolino dos Santos</h4>
           <span class="role">Advogada</span>
           <span class="role">OAB/PR 98.268</span>
           <p class="bio">Advogada tributarista com experiência em assessoria empresarial, contencioso tributário e gestão de riscos fiscais, com atuação na advocacia privada, Administração Pública e em funções institucionais junto à OAB.</p>
+        </div>
+      </div>
+      <div class="team-card">
+        <img class="photo" src="imagens/gabrielle-garrett-2026-web.jpg" alt="Gabrielle Gonçalves Garrett, advogada" width="1200" height="1800" loading="lazy" decoding="async">
+        <div class="info">
+          <h4>Gabrielle Gonçalves Garrett</h4>
+          <span class="role">Advogada</span>
+          <span class="role">OAB/SC 71.960</span>
+          <p class="bio">Atua na assessoria jurídica de cooperativas de crédito e no contencioso cível e bancário, com experiência em pareceres, ajuizamento de demandas e consolidação de bens imóveis.</p>
+        </div>
+      </div>
+    </div>
+    <div class="support-team reveal-up">
+      <span class="eyebrow">Equipe de apoio e processos societários</span>
+      <h3>Gestão estratégica em âmbito nacional</h3>
+      <div class="team-grid">
+        <div class="team-card">
+          <img class="photo" src="imagens/denize-reis-2026-web.jpg" alt="Denize Reis, especialista em processos societários" width="864" height="1536" loading="lazy" decoding="async">
+          <div class="info">
+            <h4>Denize Reis</h4>
+            <span class="role">Gestão Estratégica de Processos Societários</span>
+            <span class="role">Atuação Nacional</span>
+            <p class="bio">Especialista na gestão e condução de processos empresariais, com mais de 20 anos de experiência e atuação perante as Juntas Comerciais de todo o Brasil.</p>
+          </div>
         </div>
       </div>
     </div>
@@ -770,7 +838,19 @@ if(!location.hash){window.scrollTo(0,0);}</script>
       </div>
       <div class="faq-item">
         <button class="faq-q" type="button" data-bg="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=1600&auto=format&fit=crop">Proteção Patrimonial e Sucessória<span class="icon">+</span></button>
-        <div class="faq-a">Proteção patrimonial, reestruturação societária e planejamento sucessório, com soluções personalizadas para a continuidade segura do negócio e do patrimônio familiar.</div>
+        <div class="faq-a">Proteção patrimonial e planejamento sucessório, com soluções personalizadas para a continuidade segura do negócio e do patrimônio familiar.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" data-bg="https://images.unsplash.com/photo-1497366754035-f200968a6e72?q=80&w=1600&auto=format&fit=crop">Direito Societário<span class="icon">+</span></button>
+        <div class="faq-a">Constituição, reorganização e transformação de sociedades, elaboração de atos societários, acordos entre sócios e suporte registral em Juntas Comerciais de todo o Brasil.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" data-bg="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1600&auto=format&fit=crop">Direito Bancário<span class="icon">+</span></button>
+        <div class="faq-a">Assessoria a cooperativas de crédito, análise e estruturação de contratos, cobrança e condução estratégica de execuções e contencioso bancário.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" data-bg="https://images.unsplash.com/photo-1554224154-26032ffc0d07?q=80&w=1600&auto=format&fit=crop">Recuperação Judicial e Extrajudicial<span class="icon">+</span></button>
+        <div class="faq-a">Reestruturação de passivo, negociação com credores e condução de recuperações judiciais e extrajudiciais, com foco na continuidade sustentável da atividade empresarial.</div>
       </div>
       <div class="faq-item">
         <button class="faq-q" type="button" data-bg="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?q=80&w=1600&auto=format&fit=crop">Adequação à Reforma Tributária (IBS/CBS)<span class="icon">+</span></button>
@@ -899,6 +979,9 @@ if(!location.hash){window.scrollTo(0,0);}</script>
           <option>Recuperação de Créditos</option>
           <option>Contencioso Tributário</option>
           <option>Proteção Patrimonial e Sucessória</option>
+          <option>Direito Societário</option>
+          <option>Direito Bancário</option>
+          <option>Recuperação Judicial, Extrajudicial e Reestruturação de Passivo</option>
           <option>Reforma Tributária (IBS/CBS)</option>
           <option>Outro assunto</option>
         </select>
@@ -906,7 +989,7 @@ if(!location.hash){window.scrollTo(0,0);}</script>
       <div class="field field-full"><textarea id="mensagem" name="Mensagem" placeholder="Mensagem" minlength="10" maxlength="1500" required aria-label="Mensagem"></textarea></div>
 
       <button type="submit" class="btn2" id="contatoBtn">Enviar mensagem</button>
-      <p class="privacy">Ao enviar, você concorda com nossa <a href="#">Política de Privacidade</a>.</p>
+      <p class="privacy">Ao enviar, você concorda com nossa <a href="politica-de-privacidade.html">Política de Privacidade</a>.</p>
       <p id="contatoMsg" role="status" aria-live="polite" style="display:none;margin-top:16px;padding:14px 18px;border-radius:8px;font-family:'Montserrat';font-weight:600;font-size:14px;"></p>
     </form>
   </div>
@@ -928,7 +1011,7 @@ if(!location.hash){window.scrollTo(0,0);}</script>
     <div class="footer-grid">
       <div class="footer-brand">
         <img class="footer-logo" src="imagens/logoquegeadv.webp" alt="Quege Advocacia - Advogado Tributarista Curitiba" width="180" height="180" loading="lazy" decoding="async">
-        <p class="footer-about">Quege Sociedade de Advocacia. Assessoria tributária estratégica e preventiva, proteção patrimonial e sucessória para empresas.</p>
+        <p class="footer-about">Quege Advocacia. Assessoria jurídica estratégica e preventiva para empresas, com atuação tributária, societária, bancária e patrimonial.</p>
         <div class="footer-social">
           <a class="ig" href="https://www.instagram.com/quegeadv/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
           <a class="wa" href="https://wa.me/5547984033110?text=Ol%C3%A1%2C%20tudo%20bem%3F%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20conversa%20sobre%20minha%20empresa." target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path></svg></a>
@@ -942,10 +1025,12 @@ if(!location.hash){window.scrollTo(0,0);}</script>
           <a href="index.html">Home</a>
           <a href="quem-somos.html">Quem Somos</a>
           <a href="areas-de-atuacao.html">Áreas de Atuação</a>
+          <a href="cursos.html">Cursos</a>
           <a href="blog.html">Blog</a>
           <a href="imprensa.html">Imprensa</a>
           <a href="utilitarios.html">Utilitários</a>
           <a href="contato.html">Fale Conosco</a>
+          <a href="politica-de-privacidade.html">Política de Privacidade</a>
         </div>
       </div>
 
@@ -960,9 +1045,9 @@ if(!location.hash){window.scrollTo(0,0);}</script>
     </div>
 
     <div class="footer-bottom">
-      <p>© 2026 Quege Advogados. Todos os direitos reservados.</p>
+      <p>© 2026 Quege Advocacia. Todos os direitos reservados.</p>
       <p>Três Barras/SC · Curitiba/PR</p>
-      <p>CNPJ 57.225.734/0001-96 · Registro OAB/SC nº 10.547</p>
+      <p>Quege Sociedade de Advocacia · CNPJ 57.225.734/0001-96 · Registro OAB/SC nº 10.547</p>
       <p>Advogado responsável: Felipe Matheus da Silveira Quege · OAB/PR 116.795 · OAB/SC 71.369-A</p>
     </div>
   </div>

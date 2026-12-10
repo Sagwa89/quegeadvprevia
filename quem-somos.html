@@ -175,7 +175,7 @@ header.scrolled .menu-btn{color:#1a1a1a;}
 .section-tag .line{height:1px;width:36px;background:var(--gold);opacity:.5;}
 
 /* EQUIPE OTIMIZADA */
-.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;max-width:900px;margin:0 auto;}
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;max-width:1200px;margin:0 auto;}
 @media(max-width:960px){.team-grid{grid-template-columns:repeat(2,1fr);max-width:none;}}
 @media(max-width:600px){.team-grid{grid-template-columns:1fr;}}
 .team-card{width:100%;transition: transform 0.4s cubic-bezier(.22,1,.36,1);background:rgba(255,255,255,.02);border:1px solid var(--line);border-radius:10px;overflow:hidden; will-change: transform;}
@@ -198,6 +198,11 @@ header.scrolled .menu-btn{color:#1a1a1a;}
 .team-highlights{list-style:none;margin:14px 0 0;padding:12px 0 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:7px;}
 .team-highlights li{font-size:12.5px;color:#cfcdc9;line-height:1.5;padding-left:16px;position:relative;}
 .team-highlights li::before{content:'';position:absolute;left:0;top:7px;width:6px;height:6px;border-radius:50%;background:var(--gold-light);}
+.support-team{margin-top:64px;}
+.support-team .section-head{margin-bottom:28px;}
+.support-team .team-grid{grid-template-columns:minmax(0,620px);justify-content:start;}
+.support-team .bio + .bio{margin-top:12px;}
+@media(max-width:700px){.support-team .team-grid{grid-template-columns:1fr;}}
 
 /* CONTATO */
 .visit-wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:100px;align-items:start;}
@@ -314,20 +319,20 @@ footer::before{background:#7fb0bc!important;}
 .footer-about,.footer-heading,.footer-links a,.footer-links a svg,.footer-contact p,.footer-contact p svg,.footer-contact a,.footer-contact .office-address,.footer-bottom p{color:#fff!important;}
 .footer-bottom{border-top-color:rgba(255,255,255,.14)!important;}
 </style>
-<title>Quem Somos | Quege Sociedade de Advocacia</title>
-<meta name="description" content="Conheça a Quege Sociedade de Advocacia, sua equipe e o advogado responsável Felipe Matheus da Silveira Quege. Sede em Três Barras/SC e filial em Curitiba/PR.">
+<title>Quem Somos | Quege Advocacia</title>
+<meta name="description" content="Conheça a Quege Advocacia, sua equipe e o advogado responsável Felipe Matheus da Silveira Quege. Sede em Três Barras/SC e filial em Curitiba/PR.">
 <link rel="canonical" href="https://www.quege.adv.br/quem-somos.html">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:site_name" content="Quege Sociedade de Advocacia">
+<meta property="og:site_name" content="Quege Advocacia">
 <meta property="og:url" content="https://www.quege.adv.br/quem-somos.html">
-<meta property="og:title" content="Quem Somos | Quege Sociedade de Advocacia">
-<meta property="og:description" content="Conheça a Quege Sociedade de Advocacia, sua equipe e o advogado responsável Felipe Matheus da Silveira Quege. Sede em Três Barras/SC e filial em Curitiba/PR.">
+<meta property="og:title" content="Quem Somos | Quege Advocacia">
+<meta property="og:description" content="Conheça a Quege Advocacia, sua equipe e o advogado responsável Felipe Matheus da Silveira Quege. Sede em Três Barras/SC e filial em Curitiba/PR.">
 <meta property="og:image" content="https://www.quege.adv.br/imagens/logoquegeadv.webp">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Quem Somos | Quege Sociedade de Advocacia">
-<meta name="twitter:description" content="Conheça a Quege Sociedade de Advocacia, sua equipe e o advogado responsável Felipe Matheus da Silveira Quege. Sede em Três Barras/SC e filial em Curitiba/PR.">
+<meta name="twitter:title" content="Quem Somos | Quege Advocacia">
+<meta name="twitter:description" content="Conheça a Quege Advocacia, sua equipe e o advogado responsável Felipe Matheus da Silveira Quege. Sede em Três Barras/SC e filial em Curitiba/PR.">
 <meta name="twitter:image" content="https://www.quege.adv.br/imagens/logoquegeadv.webp">
 <script type="application/ld+json">
 {
@@ -337,9 +342,9 @@ footer::before{background:#7fb0bc!important;}
       "@type": "WebPage",
       "@id": "https://www.quege.adv.br/quem-somos.html#webpage",
       "url": "https://www.quege.adv.br/quem-somos.html",
-      "name": "Quem Somos | Quege Sociedade de Advocacia",
-      "headline": "Quem Somos | Quege Sociedade de Advocacia",
-      "description": "Conheça a Quege Sociedade de Advocacia, sua equipe e o advogado responsável Felipe Matheus da Silveira Quege. Sede em Três Barras/SC e filial em Curitiba/PR.",
+      "name": "Quem Somos | Quege Advocacia",
+      "headline": "Quem Somos | Quege Advocacia",
+      "description": "Conheça a Quege Advocacia, sua equipe e o advogado responsável Felipe Matheus da Silveira Quege. Sede em Três Barras/SC e filial em Curitiba/PR.",
       "inLanguage": "pt-BR",
       "isPartOf": {
         "@id": "https://www.quege.adv.br/#website"
@@ -397,7 +402,7 @@ footer::before{background:#7fb0bc!important;}
 <div class="scroll-progress"><div class="scroll-progress-bar" id="scrollProgressBar"></div></div>
 <header>
   <div class="logo">
-    <a href="index.html"><div class="logo-mark"><img width="100" height="100" src="imagens/logoquegeadv.png" alt="Logotipo Quege Advogados" loading="eager" decoding="async"></div></a>
+    <a href="index.html"><div class="logo-mark"><img width="100" height="100" src="imagens/logoquegeadv.png" alt="Logotipo Quege Advocacia" loading="eager" decoding="async"></div></a>
   </div>
   <div class="header-right">
     <nav class="desktop-nav">
@@ -443,7 +448,7 @@ footer::before{background:#7fb0bc!important;}
   <div class="container" style="max-width:900px;">
     <div class="reveal-up">
       <div class="underline-sm"></div>
-      <p style="font-size:18px;line-height:1.9;color:#4a4a46;margin-bottom:24px;">A Quege Sociedade de Advocacia é um escritório especializado, próximo do cliente e orientado a resultados. Atendemos empresas que precisam de mais do que compliance, precisam de estratégia.</p>
+      <p style="font-size:18px;line-height:1.9;color:#4a4a46;margin-bottom:24px;">A Quege Advocacia é um escritório especializado, próximo do cliente e orientado a resultados. Atendemos empresas que precisam de mais do que compliance, precisam de estratégia.</p>
       <p style="font-size:16px;line-height:1.9;color:var(--muted);">Identificamos oportunidades tributárias reais, protegemos patrimônio e estruturamos operações societárias que acompanham o crescimento do negócio. Toda empresa tem uma história e um caminho a seguir, nosso papel é entender essa realidade de perto e colocar o direito a serviço das decisões que fazem o negócio alcançar seus objetivos.</p>
     </div>
   </div>
@@ -458,8 +463,7 @@ footer::before{background:#7fb0bc!important;}
     </div>
     <div class="team-grid">
       <div class="team-card reveal-up">
-        <!-- Adicionado decoding="async" nas imagens pesadas -->
-        <img class="photo" src="imagens/felipequege.webp" alt="Foto do Felipe Quege" loading="lazy" decoding="async">
+        <img class="photo" src="imagens/felipe-quege-2026-web.jpg" alt="Felipe Quege, advogado tributarista" width="1200" height="1800" loading="lazy" decoding="async">
         <div class="info">
           <h4>Felipe Quege</h4>
           <span class="role">Sócio-Fundador</span>
@@ -477,7 +481,7 @@ footer::before{background:#7fb0bc!important;}
         </div>
       </div>
       <div class="team-card reveal-up">
-        <img class="photo" src="marcelo.webp" alt="Foto do Marcelo Bitencourt de Campos" loading="lazy" decoding="async">
+        <img class="photo" src="imagens/marcelo-bitencourt-2026-web.jpg" alt="Marcelo Bitencourt de Campos, advogado tributarista e contador" width="1200" height="1800" loading="lazy" decoding="async">
         <div class="info">
           <h4>Marcelo Bitencourt de Campos</h4>
           <span class="role">Advogado Tributarista e Contador</span>
@@ -492,7 +496,7 @@ footer::before{background:#7fb0bc!important;}
         </div>
       </div>
       <div class="team-card reveal-up">
-        <img class="photo" src="paola.webp" alt="Foto da Paola" loading="lazy" decoding="async">
+        <img class="photo" src="imagens/paola-cozzolino-2026-web.jpg" alt="Paola Cozzolino dos Santos, advogada tributarista" width="1200" height="1800" loading="lazy" decoding="async">
         <div class="info">
           <h4>Paola Cozzolino dos Santos</h4>
           <span class="role">Advogada</span>
@@ -504,6 +508,40 @@ footer::before{background:#7fb0bc!important;}
             <li>Pós-graduada em Direito Tributário pela Universidade Positivo e em Direito do Consumidor pela Faculdade Legale</li>
             <li>Especialização em andamento em Direito Ambiental e do Agronegócio pela PUC/PR</li>
           </ul>
+        </div>
+      </div>
+      <div class="team-card reveal-up">
+        <img class="photo" src="imagens/gabrielle-garrett-2026-web.jpg" alt="Gabrielle Gonçalves Garrett, advogada" width="1200" height="1800" loading="lazy" decoding="async">
+        <div class="info">
+          <h4>Gabrielle Gonçalves Garrett</h4>
+          <span class="role">Advogada</span>
+          <span class="role">OAB/SC 71.960</span>
+          <p class="bio">Advogada com atuação na assessoria jurídica de cooperativas de crédito e no contencioso cível e bancário, com experiência em pareceres, ajuizamento de demandas e consolidação de bens imóveis.</p>
+          <ul class="team-highlights">
+            <li>Liderou os setores de iniciais, contencioso e consolidação de bens imóveis na Dreveck Pereira Advogados</li>
+            <li>Atuou no Tribunal de Justiça de Santa Catarina na elaboração de minutas de decisões e sentenças</li>
+            <li>Bacharel em Direito pelo UGV Centro Universitário</li>
+            <li>Pós-graduação em andamento em Direito do Agronegócio pela EBRADI</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="support-team">
+      <div class="section-head reveal-up">
+        <div class="section-tag"><span class="dot"></span><span class="eyebrow">Equipe de apoio e processos societários</span><span class="line"></span></div>
+        <h2>Gestão estratégica de processos societários</h2>
+      </div>
+      <div class="team-grid">
+        <div class="team-card reveal-up">
+          <img class="photo" src="imagens/denize-reis-2026-web.jpg" alt="Denize Reis, especialista em processos societários" width="864" height="1536" loading="lazy" decoding="async">
+          <div class="info">
+            <h4>Denize Reis</h4>
+            <span class="role">Gestão Estratégica de Processos Societários</span>
+            <span class="role">Atuação Nacional</span>
+            <p class="bio">Com mais de 20 anos de experiência na área societária, Denize Reis é especialista na gestão e condução de processos empresariais, com atuação perante as Juntas Comerciais de todo o Brasil.</p>
+            <p class="bio">Graduada em Ciências Contábeis e Administração de Empresas, com especialização em Gerenciamento e Planejamento Estratégico pela PUC-PR, alia conhecimento técnico, visão estratégica e excelência operacional.</p>
+            <p class="bio">Atua como referência na gestão e execução de processos societários, conectando estratégia jurídica e prática registral com organização, eficiência e segurança em todas as etapas dos processos empresariais.</p>
+          </div>
         </div>
       </div>
     </div>
@@ -565,6 +603,9 @@ footer::before{background:#7fb0bc!important;}
           <option>Recuperação de Créditos</option>
           <option>Contencioso Tributário</option>
           <option>Proteção Patrimonial e Sucessória</option>
+          <option>Direito Societário</option>
+          <option>Direito Bancário</option>
+          <option>Recuperação Judicial, Extrajudicial e Reestruturação de Passivo</option>
           <option>Reforma Tributária (IBS/CBS)</option>
           <option>Outro assunto</option>
         </select>
@@ -572,7 +613,7 @@ footer::before{background:#7fb0bc!important;}
       <div class="field field-full"><textarea id="mensagem" name="Mensagem" placeholder="Mensagem" minlength="10" maxlength="1500" required aria-label="Mensagem"></textarea></div>
 
       <button type="submit" class="btn2" id="contatoBtn">Enviar mensagem</button>
-      <p class="privacy">Ao enviar, você concorda com nossa <a href="#">Política de Privacidade</a>.</p>
+      <p class="privacy">Ao enviar, você concorda com nossa <a href="politica-de-privacidade.html">Política de Privacidade</a>.</p>
       <p id="contatoMsg" role="status" aria-live="polite" style="display:none;margin-top:16px;padding:14px 18px;border-radius:8px;font-family:'Montserrat';font-weight:600;font-size:14px;"></p>
     </form>
   </div>
@@ -592,8 +633,8 @@ footer::before{background:#7fb0bc!important;}
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <img class="footer-logo" src="imagens/logoquegeadv.webp" alt="Logotipo Quege Advogados no rodapé" loading="lazy" decoding="async" width="180" height="180">
-        <p class="footer-about">Quege Sociedade de Advocacia. Assessoria tributária estratégica e preventiva, proteção patrimonial e sucessória para empresas.</p>
+        <img class="footer-logo" src="imagens/logoquegeadv.webp" alt="Logotipo Quege Advocacia no rodapé" loading="lazy" decoding="async" width="180" height="180">
+        <p class="footer-about">Quege Advocacia. Assessoria jurídica estratégica e preventiva para empresas, com atuação tributária, societária, bancária e patrimonial.</p>
         <div class="footer-social">
           <a class="ig" href="https://www.instagram.com/quegeadv/" target="_blank" rel="noopener" aria-label="Acessar Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
           <a class="wa" href="https://wa.me/5547984033110?text=Ol%C3%A1%2C%20tudo%20bem%3F%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20conversa%20sobre%20minha%20empresa." target="_blank" rel="noopener" aria-label="Acessar WhatsApp"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path></svg></a>
@@ -607,10 +648,12 @@ footer::before{background:#7fb0bc!important;}
           <a href="index.html">Home</a>
           <a href="quem-somos.html">Quem Somos</a>
           <a href="areas-de-atuacao.html">Áreas de Atuação</a>
+          <a href="cursos.html">Cursos</a>
           <a href="blog.html">Blog</a>
           <a href="imprensa.html">Imprensa</a>
           <a href="utilitarios.html">Utilitários</a>
           <a href="contato.html">Fale Conosco</a>
+          <a href="politica-de-privacidade.html">Política de Privacidade</a>
         </div>
       </div>
 
@@ -625,9 +668,9 @@ footer::before{background:#7fb0bc!important;}
     </div>
 
     <div class="footer-bottom">
-      <p>© 2026 Quege Advogados. Todos os direitos reservados.</p>
+      <p>© 2026 Quege Advocacia. Todos os direitos reservados.</p>
       <p>Três Barras/SC · Curitiba/PR</p>
-      <p>CNPJ 57.225.734/0001-96 · Registro OAB/SC nº 10.547</p>
+      <p>Quege Sociedade de Advocacia · CNPJ 57.225.734/0001-96 · Registro OAB/SC nº 10.547</p>
       <p>Advogado responsável: Felipe Matheus da Silveira Quege · OAB/PR 116.795 · OAB/SC 71.369-A</p>
     </div>
   </div>
