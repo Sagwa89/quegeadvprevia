@@ -1,5 +1,15 @@
 {
   "cleanUrls": false,
+  "rewrites": [
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/sitemap"
+    },
+    {
+      "source": "/artigo/:slug",
+      "destination": "/api/share?slug=:slug"
+    }
+  ],
   "headers": [
     {
       "source": "/imagens/(.*)",
