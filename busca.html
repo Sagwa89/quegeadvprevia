@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Busca | Quege Advocacia</title>
+  <meta name="description" content="Pesquise artigos, áreas de atuação, cursos e conteúdos da Quege Advocacia.">
+  <meta name="robots" content="noindex,follow">
+  <link rel="icon" href="favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="search.css">
+  <script src="search.js" defer></script>
+</head>
+<body class="search-page">
+  <header class="search-header">
+    <a class="search-logo" href="index.html" aria-label="Quege Advocacia, página inicial"><img src="imagens/logoquegeadv.webp" alt="Quege Advocacia" width="100" height="100"></a>
+    <div class="search-header-right">
+      <nav class="search-nav" aria-label="Menu principal">
+        <a href="index.html">Home</a><a href="quem-somos.html">Quem Somos</a><a href="areas-de-atuacao.html">Áreas de Atuação</a><a href="blog.html">Blog</a><a href="cursos.html">Cursos</a><a href="utilitarios.html">Utilitários</a><a href="contato.html">Fale Conosco</a>
+      </nav>
+      <a class="site-search-trigger active" href="busca.html" aria-label="Pesquisar no site" title="Pesquisar (Ctrl + K)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.4-3.4"></path></svg>
+      </a>
+      <button class="menu-btn" aria-label="Abrir menu" aria-controls="mobileMenu" aria-expanded="false">☰</button>
+    </div>
+  </header>
+  <div class="mobile-nav" id="mobileMenu" role="navigation" aria-label="Menu principal">
+    <button class="mobile-close" aria-label="Fechar menu">✕</button>
+    <a href="index.html">Home</a><a href="quem-somos.html">Quem Somos</a><a href="areas-de-atuacao.html">Áreas de Atuação</a><a href="blog.html">Blog</a><a href="cursos.html">Cursos</a><a href="utilitarios.html">Utilitários</a><a href="contato.html">Fale Conosco</a><a href="busca.html" class="active">Busca</a>
+  </div>
+  <main>
+    <section class="search-hero">
+      <span class="eyebrow">Encontre no site</span>
+      <h1>O que você procura?</h1>
+      <p>Pesquise artigos, áreas de atuação, cursos, utilitários e conteúdos jurídicos da Quege Advocacia.</p>
+    </section>
+    <div class="search-main">
+      <form class="search-form" role="search" data-search-form>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.4-3.4"></path></svg>
+        <label for="site-search" style="position:absolute;left:-10000px">Pesquisar no site</label>
+        <input class="search-input" id="site-search" type="search" placeholder="Ex.: lucro presumido, direito societário…" autocomplete="off" data-search-input autofocus>
+        <button class="search-submit" type="submit">Buscar</button>
+      </form>
+      <span class="search-shortcut">Pressione <kbd>Ctrl</kbd> + <kbd>K</kbd> para acessar a busca de qualquer página.</span>
+      <div class="search-filters" aria-label="Filtrar resultados">
+        <button class="search-filter active" type="button" data-search-filter="Todos">Todos</button>
+        <button class="search-filter" type="button" data-search-filter="Artigo">Artigos</button>
+        <button class="search-filter" type="button" data-search-filter="Área de atuação">Áreas de atuação</button>
+        <button class="search-filter" type="button" data-search-filter="Institucional">Institucional</button>
+        <button class="search-filter" type="button" data-search-filter="Curso e utilitário">Cursos e utilitários</button>
+      </div>
+      <p class="search-status" role="status" aria-live="polite" data-search-status></p>
+      <div class="search-results" data-search-results></div>
+    </div>
+  </main>
+  <footer>
+    <div class="footer-grid">
+      <div><img class="footer-logo" src="imagens/logoquegeadv.webp" alt="Quege Advocacia"><p>Estratégia jurídica para decisões empresariais mais seguras.</p></div>
+      <div><div class="footer-heading">Navegação</div><div class="footer-links"><a href="areas-de-atuacao.html">Áreas de Atuação</a><a href="blog.html">Blog</a><a href="cursos.html">Cursos</a><a href="politica-de-privacidade.html">Política de Privacidade</a></div></div>
+      <div><div class="footer-heading">Contato</div><p>Três Barras/SC e Curitiba/PR</p><p><a href="mailto:contato@quege.adv.br">contato@quege.adv.br</a><br>(47) 98403-3110</p></div>
+    </div>
+    <div class="footer-bottom">© 2026 Quege Advocacia. Todos os direitos reservados.</div>
+  </footer>
+</body>
+</html>
